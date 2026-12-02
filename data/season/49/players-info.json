@@ -1,9 +1,9 @@
 {
-  "fetchedAt": "2026-12-01T09:54:46.730Z",
+  "fetchedAt": "2026-12-02T11:09:25.888Z",
   "seasonCode": "49",
-  "totalRegistered": 251,
+  "totalRegistered": 253,
   "countByFlag": {
-    "국내": 217,
+    "국내": 219,
     "아시아쿼터": 9,
     "외국선수": 25
   },
@@ -6661,6 +6661,54 @@
       "backNum": "18",
       "flag": "국내",
       "country": "대한민국",
+      "birthday": "",
+      "pHeight": null,
+      "pWeight": null,
+      "schools": {
+        "primary": null,
+        "middle": null,
+        "high": null,
+        "university": null,
+        "graduate": null
+      },
+      "gradYear": null,
+      "draft": null,
+      "photoUrl": null,
+      "inSeason": 49
+    },
+    "291962": {
+      "pcode": "291962",
+      "kname": "이동근",
+      "ename": "",
+      "teamCode": "06",
+      "pos": "FD",
+      "backNum": "18",
+      "flag": "국내",
+      "country": "",
+      "birthday": "",
+      "pHeight": null,
+      "pWeight": null,
+      "schools": {
+        "primary": null,
+        "middle": null,
+        "high": null,
+        "university": null,
+        "graduate": null
+      },
+      "gradYear": null,
+      "draft": null,
+      "photoUrl": null,
+      "inSeason": 49
+    },
+    "291963": {
+      "pcode": "291963",
+      "kname": "김승우",
+      "ename": "",
+      "teamCode": "10",
+      "pos": "FD",
+      "backNum": "16",
+      "flag": "국내",
+      "country": "",
       "birthday": "",
       "pHeight": null,
       "pWeight": null,
