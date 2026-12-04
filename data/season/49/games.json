@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T10:37:13.654Z",
+  "fetchedAt": "2026-12-04T21:05:57.418Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1188,9 +1188,9 @@
       "homeShort": "KCC",
       "awayTeam": "서울 삼성 썬더스",
       "awayShort": "삼성",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 93,
+      "awayScore": 94,
+      "status": "final",
       "stadium": "부산사직체육관"
     },
     {
@@ -1202,9 +1202,9 @@
       "homeShort": "KT",
       "awayTeam": "울산 현대모비스 피버스",
       "awayShort": "현대모비스",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 85,
+      "awayScore": 69,
+      "status": "final",
       "stadium": "수원 KT 소닉붐 아레나"
     },
     {
