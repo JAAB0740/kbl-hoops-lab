@@ -1,11 +1,12 @@
 import Link from "next/link";
 import { CreatorCard } from "@/components/CreatorCard";
 import { FinalsMatchupCard } from "@/components/FinalsMatchupCard";
-import { GameCard } from "@/components/GameCard";
 import { Headlines } from "@/components/Headlines";
 import { HeroCards } from "@/components/HeroCards";
 import { LeadersCard } from "@/components/LeadersCard";
+import { MatchupLab, type MatchupData } from "@/components/MatchupLab";
 import { RecentStandoutsHighlight } from "@/components/RecentStandoutsHighlight";
+import { Scoreboard } from "@/components/Scoreboard";
 import { SemiHighlights } from "@/components/SemiHighlights";
 import { StandingsTable } from "@/components/StandingsTable";
 import {
@@ -15,19 +16,38 @@ import {
   STANDINGS,
 } from "@/lib/data";
 import { generateHeadlines } from "@/lib/autoHeadlines";
-import { gameToId, gamesRecent, gamesUpcoming } from "@/lib/gamesUtil";
+import { buildGameNarratives } from "@/lib/gameNarrative";
+import {
+  ALL_GAMES,
+  headToHead,
+  standingsAsOf,
+  teamRecentForm,
+} from "@/lib/gamesUtil";
 import { buildHeroCards } from "@/lib/heroCards";
 import { getHeroCopy, getSeasonStatus } from "@/lib/seasonStatus";
 import { recentPlayerStandouts } from "@/lib/standout";
 import { getCurrentSeason } from "@/lib/kblSeason";
 import { listPlayersSeasons } from "@/lib/playersSeasonData";
+import { teamLogoSrc } from "@/lib/teamLogos";
+import { getTeamStyle, leagueStyleRange } from "@/lib/teamStyle";
 import gamesJson from "../data/season/49/games.json";
+
+function todayKstISO(): string {
+  const d = new Date();
+  const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+  return kst.toISOString().slice(0, 10);
+}
+
+function diffDays(fromISO: string, toISO: string): number {
+  const a = new Date(fromISO + "T00:00:00Z").getTime();
+  const b = new Date(toISO + "T00:00:00Z").getTime();
+  return Math.round((b - a) / (24 * 60 * 60 * 1000));
+}
 
 export default function DashboardPage() {
   const current = getCurrentSeason();
   const seasons = listPlayersSeasons(current.code);
   const seasonTabs = [...seasons];
-  // listPlayersSeasons 는 player 데이터 기준 — current 가 포함되어 있지 않으면 수동으로 prepend.
   if (!seasonTabs.some((s) => s.code === current.code)) {
     const n = parseInt(current.code, 10);
     const startYear = 2025 + (n - 47) / 2;
@@ -40,20 +60,65 @@ export default function DashboardPage() {
   }
   const status = getSeasonStatus();
   const hero = getHeroCopy(status);
-
-  // 다이나믹 Hero 카드 4종 — "현재 리그의 맥박"
-  // (Player of the Night / MVP Tracker / Team On Fire / Stat Leader)
   const heroCards = buildHeroCards();
-
-  // 최근 경기 standout 하이라이트 (홈에 임팩트)
   const recentStandouts = recentPlayerStandouts(6, 6);
 
-  // 최근 종료 경기 + 다가올 경기 — 홈에서 경기 상세로 바로 점프
-  const recentGames = gamesRecent(3);
-  const upcomingGames = gamesUpcoming(7).slice(0, 2);
-  const homeGames = [...recentGames, ...upcomingGames];
+  // Scoreboard/MatchupLab 용 — 경기에 등장하는 팀들의 로고 pre-compute
+  const teamShortsInGames = new Set<string>();
+  for (const g of ALL_GAMES) {
+    teamShortsInGames.add(g.homeShort);
+    teamShortsInGames.add(g.awayShort);
+  }
+  const logos: Record<string, string | null> = {};
+  for (const s of teamShortsInGames) logos[s] = teamLogoSrc(s);
 
-  // 자동 헤드라인 (시즌 단계 + 4강 결과 + 시즌 베스트 등)
+  // 시의성 분기 — 다음 미완료 경기 / 최근 종료 경기 비교
+  const today = todayKstISO();
+  const upcomingAll = [...ALL_GAMES]
+    .filter((g) => g.status !== "final" && g.date >= today)
+    .sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+  const nextDate = upcomingAll[0]?.date ?? null;
+  const daysToNext = nextDate ? diffDays(today, nextDate) : null;
+
+  // nextDate 의 매치업들 (복수면 MatchupLab 에서 탭)
+  const nextDayGames = nextDate
+    ? ALL_GAMES.filter(
+        (g) => g.date === nextDate && g.status !== "final",
+      ).sort((a, b) => a.time.localeCompare(b.time))
+    : [];
+
+  // MatchupData pre-compute
+  const leagueRange = leagueStyleRange();
+  const matchups: MatchupData[] = nextDayGames.map((g) => {
+    const standings = standingsAsOf(g.date, g.time);
+    const homeStand = standings.find((s) => s.team === g.homeShort) ?? null;
+    const awayStand = standings.find((s) => s.team === g.awayShort) ?? null;
+    const h2h = headToHead(g.homeShort, g.awayShort, g.date, g.time);
+    const narr = buildGameNarratives(g.homeShort, g.awayShort, g.date, g.time)
+      .slice(0, 3)
+      .map((n) => n.text);
+    return {
+      game: g,
+      homeStanding: homeStand
+        ? { rank: homeStand.rank, wins: homeStand.wins, losses: homeStand.losses }
+        : null,
+      awayStanding: awayStand
+        ? { rank: awayStand.rank, wins: awayStand.wins, losses: awayStand.losses }
+        : null,
+      homeForm: teamRecentForm(g.homeShort, 5, g.date, g.time),
+      awayForm: teamRecentForm(g.awayShort, 5, g.date, g.time),
+      h2h: { aWins: h2h.aWins, bWins: h2h.bWins, count: h2h.games.length },
+      homeStyle: getTeamStyle(g.homeShort),
+      awayStyle: getTeamStyle(g.awayShort),
+      leagueRange,
+      highlights: narr,
+    };
+  });
+
+  // 시의성: 다음 경기 3일 이내 → MatchupLab 우선, 아니면 Standouts 우선
+  const matchupFirst =
+    matchups.length > 0 && daysToNext != null && daysToNext <= 3;
+
   const headlines = generateHeadlines().map((h) => ({
     id: h.id,
     badge: h.badge,
@@ -66,8 +131,8 @@ export default function DashboardPage() {
   return (
     <div className="min-h-screen">
       <main className="mx-auto max-w-7xl px-3 py-8 md:px-6">
-        {/* 히어로 섹션 (동적) */}
-        <section className="mb-8">
+        {/* 1) 히어로 섹션 (동적) + 시즌 탭 */}
+        <section className="mb-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div>
               <span className="chip border-flame-500/30 bg-flame-500/10 text-flame-400">
@@ -115,36 +180,43 @@ export default function DashboardPage() {
           </div>
         </section>
 
-        {/* 다이나믹 Hero 카드 4종 — "현재 리그의 맥박" */}
-        <section className="mb-8">
-          <HeroCards cards={heroCards} />
+        {/* 2) SCOREBOARD — 날짜 네비게이션 + 선택일 경기들 */}
+        <section className="mb-6">
+          <Scoreboard games={ALL_GAMES} logos={logos} />
         </section>
 
-        {/* 최근 경기 + 다가올 경기 — 그날 경기 상세로 바로 점프 */}
-        {homeGames.length > 0 && (
-          <section className="mb-8">
-            <div className="mb-3 flex items-baseline justify-between">
-              <h2 className="text-lg font-bold tracking-tight text-ink-50">
-                최근 경기 · 다가올 경기
-              </h2>
-              <Link
-                href="/games"
-                className="text-[13px] font-medium text-flame-400 hover:text-flame-300"
-              >
-                전체 일정 →
-              </Link>
-            </div>
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              {homeGames.map((g) => (
-                <GameCard key={gameToId(g)} game={g} />
-              ))}
-            </div>
-          </section>
+        {/* 3) 시의성 분기 — MATCHUP LAB / WHAT STOOD OUT */}
+        {matchupFirst ? (
+          <>
+            {matchups.length > 0 && (
+              <section className="mb-6">
+                <MatchupLab matchups={matchups} logos={logos} />
+              </section>
+            )}
+            {recentStandouts.length > 0 && (
+              <section className="mb-6">
+                <RecentStandoutsHighlight items={recentStandouts} />
+              </section>
+            )}
+          </>
+        ) : (
+          <>
+            {recentStandouts.length > 0 && (
+              <section className="mb-6">
+                <RecentStandoutsHighlight items={recentStandouts} />
+              </section>
+            )}
+            {matchups.length > 0 && (
+              <section className="mb-6">
+                <MatchupLab matchups={matchups} logos={logos} />
+              </section>
+            )}
+          </>
         )}
 
         {/* 챔결 매치업 분석 (있을 때만) */}
         {(status.stage === "final-await" || status.stage === "final-running") && (
-          <section className="mb-8">
+          <section className="mb-6">
             <FinalsMatchupCard
               finalSeries={status.finalSeries}
               daysToNext={status.daysToNext}
@@ -152,20 +224,27 @@ export default function DashboardPage() {
           </section>
         )}
 
-        {/* 최근 경기 What Stood Out — 자동 분석 시그니처 */}
-        {recentStandouts.length > 0 && (
-          <section className="mb-8">
-            <RecentStandoutsHighlight items={recentStandouts} />
-          </section>
-        )}
+        {/* 4) LEAGUE PULSE — 다이나믹 Hero 카드 4종 */}
+        <section className="mb-8">
+          <div className="mb-3">
+            <span className="chip border-neon-500/40 bg-neon-500/15 text-neon-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-neon-500" />
+              LEAGUE PULSE
+            </span>
+            <h2 className="mt-1.5 text-base font-bold tracking-tight text-ink-50">
+              현재 리그의 맥박
+            </h2>
+          </div>
+          <HeroCards cards={heroCards} />
+        </section>
 
-        {/* 4강 하이라이트 + 정규리그 TOP 6 */}
+        {/* 5) 4강 하이라이트 + 정규리그 TOP 6 */}
         <section className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-[1.3fr_1fr]">
           <SemiHighlights semiSeries={status.semiSeries} />
           <StandingsTable rows={STANDINGS} take={6} />
         </section>
 
-        {/* 스탯 리더 3종 */}
+        {/* 6) 스탯 리더 3종 */}
         <section className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
           <LeadersCard
             title="득점 리더"
@@ -187,7 +266,7 @@ export default function DashboardPage() {
           />
         </section>
 
-        {/* 뉴스 (자동 생성) + 제작자 카드 */}
+        {/* 7) 뉴스 + 제작자 카드 */}
         <section className="mb-12 grid grid-cols-1 gap-4 lg:grid-cols-[1fr_320px]">
           <Headlines items={headlines} />
           <CreatorCard />
@@ -207,7 +286,6 @@ function fmtFetchedAt(iso: string | null | undefined): string {
   if (!iso) return "—";
   const d = new Date(iso);
   if (isNaN(d.getTime())) return "—";
-  // KST 변환
   const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
   const y = kst.getUTCFullYear();
   const mo = String(kst.getUTCMonth() + 1).padStart(2, "0");
