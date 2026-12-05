@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { CreatorCard } from "@/components/CreatorCard";
 import { FinalsMatchupCard } from "@/components/FinalsMatchupCard";
+import { GameCard } from "@/components/GameCard";
 import { Headlines } from "@/components/Headlines";
 import { HeroCards } from "@/components/HeroCards";
 import { LeadersCard } from "@/components/LeadersCard";
@@ -14,6 +15,7 @@ import {
   STANDINGS,
 } from "@/lib/data";
 import { generateHeadlines } from "@/lib/autoHeadlines";
+import { gameToId, gamesRecent, gamesUpcoming } from "@/lib/gamesUtil";
 import { buildHeroCards } from "@/lib/heroCards";
 import { getHeroCopy, getSeasonStatus } from "@/lib/seasonStatus";
 import { recentPlayerStandouts } from "@/lib/standout";
@@ -45,6 +47,11 @@ export default function DashboardPage() {
 
   // 최근 경기 standout 하이라이트 (홈에 임팩트)
   const recentStandouts = recentPlayerStandouts(6, 6);
+
+  // 최근 종료 경기 + 다가올 경기 — 홈에서 경기 상세로 바로 점프
+  const recentGames = gamesRecent(3);
+  const upcomingGames = gamesUpcoming(7).slice(0, 2);
+  const homeGames = [...recentGames, ...upcomingGames];
 
   // 자동 헤드라인 (시즌 단계 + 4강 결과 + 시즌 베스트 등)
   const headlines = generateHeadlines().map((h) => ({
@@ -112,6 +119,28 @@ export default function DashboardPage() {
         <section className="mb-8">
           <HeroCards cards={heroCards} />
         </section>
+
+        {/* 최근 경기 + 다가올 경기 — 그날 경기 상세로 바로 점프 */}
+        {homeGames.length > 0 && (
+          <section className="mb-8">
+            <div className="mb-3 flex items-baseline justify-between">
+              <h2 className="text-lg font-bold tracking-tight text-ink-50">
+                최근 경기 · 다가올 경기
+              </h2>
+              <Link
+                href="/games"
+                className="text-[13px] font-medium text-flame-400 hover:text-flame-300"
+              >
+                전체 일정 →
+              </Link>
+            </div>
+            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+              {homeGames.map((g) => (
+                <GameCard key={gameToId(g)} game={g} />
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* 챔결 매치업 분석 (있을 때만) */}
         {(status.stage === "final-await" || status.stage === "final-running") && (
