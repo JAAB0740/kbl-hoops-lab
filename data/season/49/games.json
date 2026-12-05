@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-04T21:58:36.213Z",
+  "fetchedAt": "2026-12-05T02:51:36.031Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
