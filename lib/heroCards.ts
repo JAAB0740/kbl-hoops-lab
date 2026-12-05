@@ -332,7 +332,23 @@ function buildPlayerOfNight(status: SeasonStatus): HeroCard {
   const statLine = stats.slice(0, 3).join(" · ");
 
   const isHistorical = status.stage === "final-done";
-  const title = isHistorical ? "최근 경기 퍼포먼스" : "오늘의 퍼포먼스";
+  const todayKst = (() => {
+    const d = new Date();
+    const kst = new Date(d.getTime() + 9 * 60 * 60 * 1000);
+    return kst.toISOString().slice(0, 10);
+  })();
+  const dayDiff = Math.round(
+    (new Date(latestDate + "T00:00:00Z").getTime() -
+      new Date(todayKst + "T00:00:00Z").getTime()) /
+      (24 * 60 * 60 * 1000),
+  );
+  const title = isHistorical
+    ? "최근 경기 퍼포먼스"
+    : dayDiff === 0
+      ? "오늘의 퍼포먼스"
+      : dayDiff === -1
+        ? "어제의 퍼포먼스"
+        : `${fmtKDate(latestDate)} 퍼포먼스`;
 
   return {
     kind: "player-of-night",

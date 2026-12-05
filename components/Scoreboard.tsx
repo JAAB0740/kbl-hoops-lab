@@ -1,33 +1,25 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { TEAM_COLORS } from "@/lib/data";
-import {
-  countdownTo,
-  firstGameDateInMonth,
-  gameToId,
-  groupByDate,
-  seasonMonths,
-  type RawGame,
-} from "@/lib/gamesUtil";
-import { DateStrip } from "@/components/DateStrip";
+import { gameToId, groupByDate, type RawGame } from "@/lib/gamesUtil";
 
 /**
- * 가로 컴팩트 스코어보드 — 홈 상단 "오늘의 경기" 영역.
+ * 컴팩트 SCOREBOARD — 홈 상단 one-row.
  *
- *  - KST 오늘 날짜 기본값, 빈 날짜면 가장 가까운 경기일로 자동 점프
- *  - 좌우 날짜 strip (DateStrip 재사용)
- *  - 선택 날짜 경기들 가로 스크롤 — compact match card
- *  - final 경기만 상세 링크, 예정/live 는 클릭 비활성
- *  - live 상태 임의 생성 안 함 (games.json status 만 신뢰)
+ *  - 월 picker 없음 (전체 일정 페이지로 이동)
+ *  - ←어제 / 오늘 / 내일→ 3-chip + 좌우 1일 이동 arrow
+ *  - 선택 날짜 매치카드 가로 1행 (overflow-x-auto)
+ *  - 빈 날짜면 안내 1줄만
+ *  - final 만 상세 링크
+ *  - live 상태 임의 생성 없음
  */
 export function Scoreboard({
   games,
   logos,
 }: {
   games: RawGame[];
-  /** short → logo URL. server 에서 pre-compute 해 전달 */
   logos: Record<string, string | null>;
 }) {
   const todayKey = useMemo(() => {
@@ -36,125 +28,147 @@ export function Scoreboard({
   }, []);
 
   const byDate = useMemo(() => groupByDate(games), [games]);
-  const months = useMemo(() => seasonMonths(games), [games]);
 
-  const rangeStart = games.length > 0 ? [...games].sort((a, b) => a.date.localeCompare(b.date))[0].date : todayKey;
-  const rangeEnd = games.length > 0 ? [...games].sort((a, b) => b.date.localeCompare(a.date))[0].date : todayKey;
-
-  // 초기 날짜: 오늘에 경기 있으면 오늘, 없으면 가장 가까운 경기일
   const initialDate = useMemo(() => {
     if (byDate.has(todayKey)) return todayKey;
     const allDates = [...byDate.keys()].sort();
-    // 오늘 이후 가장 가까운 날
     const future = allDates.find((d) => d >= todayKey);
     if (future) return future;
-    // 미래 없으면 가장 최근 과거
-    const past = allDates.filter((d) => d < todayKey).sort().at(-1);
-    return past ?? todayKey;
+    return allDates.filter((d) => d < todayKey).sort().at(-1) ?? todayKey;
   }, [byDate, todayKey]);
 
   const [selectedDate, setSelectedDate] = useState<string>(initialDate);
 
-  // 선택 날짜 변경 시 경기 없으면 가장 가까운 날짜로 자동 이동
-  function handleSelect(d: string) {
-    if (byDate.has(d)) {
-      setSelectedDate(d);
-      return;
-    }
-    const allDates = [...byDate.keys()].sort();
-    const future = allDates.find((x) => x >= d);
-    const past = [...allDates].reverse().find((x) => x < d);
-    // 가까운 쪽 선택
-    const pick = future && past
-      ? Math.abs(Date.parse(future) - Date.parse(d)) <= Math.abs(Date.parse(past) - Date.parse(d))
-        ? future : past
-      : future ?? past ?? d;
-    setSelectedDate(pick);
-  }
-
-  const gameCountByDate = useMemo(() => {
-    const m = new Map<string, number>();
-    for (const [k, v] of byDate) m.set(k, v.length);
-    return m;
-  }, [byDate]);
+  const yesterday = addDays(todayKey, -1);
+  const tomorrow = addDays(todayKey, 1);
+  const prevDate = addDays(selectedDate, -1);
+  const nextDate = addDays(selectedDate, 1);
 
   const dayGames = byDate.get(selectedDate) ?? [];
 
   return (
     <section className="card overflow-hidden">
-      {/* 헤더 */}
-      <div className="border-b border-court-700/60 bg-gradient-to-r from-flame-500/10 via-court-900/0 to-hoop-500/10 px-4 py-3 md:px-5">
-        <div className="flex items-baseline justify-between gap-2">
-          <div>
-            <span className="chip border-flame-500/40 bg-flame-500/15 text-flame-400">
-              <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
-              SCOREBOARD
-            </span>
-            <h2 className="mt-1.5 text-base font-bold tracking-tight text-ink-50">
-              오늘의 경기
-            </h2>
-          </div>
-          <Link
-            href="/games"
-            className="text-[13px] font-medium text-flame-400 hover:text-flame-300"
-          >
-            전체 일정 →
-          </Link>
+      {/* 상단 compact 바 */}
+      <div className="flex items-center gap-2 border-b border-court-700/60 bg-gradient-to-r from-flame-500/10 via-court-900/0 to-hoop-500/10 px-3 py-2 md:px-4">
+        <span className="chip border-flame-500/40 bg-flame-500/15 text-flame-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
+          SCOREBOARD
+        </span>
+
+        {/* 중앙: ← chip chip chip → */}
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
+          <ArrowBtn dir="prev" onClick={() => setSelectedDate(prevDate)} />
+          <DayChip
+            date={yesterday}
+            label="어제"
+            selected={selectedDate === yesterday}
+            onClick={() => setSelectedDate(yesterday)}
+            hasGames={byDate.has(yesterday)}
+          />
+          <DayChip
+            date={todayKey}
+            label="오늘"
+            selected={selectedDate === todayKey}
+            onClick={() => setSelectedDate(todayKey)}
+            hasGames={byDate.has(todayKey)}
+            emphasize
+          />
+          <DayChip
+            date={tomorrow}
+            label="내일"
+            selected={selectedDate === tomorrow}
+            onClick={() => setSelectedDate(tomorrow)}
+            hasGames={byDate.has(tomorrow)}
+          />
+          <ArrowBtn dir="next" onClick={() => setSelectedDate(nextDate)} />
         </div>
+
+        <Link
+          href="/games"
+          className="shrink-0 text-[12px] font-medium text-flame-400 hover:text-flame-300"
+        >
+          전체 일정 →
+        </Link>
       </div>
 
-      {/* DateStrip 재사용 */}
-      <div className="px-2 pt-2 md:px-3">
-        <DateStrip
-          selectedDate={selectedDate}
-          onSelect={handleSelect}
-          gameCountByDate={gameCountByDate}
-          seasonMonths={months}
-          monthJumpTarget={(ym) => firstGameDateInMonth(ym, games) ?? `${ym}-01`}
-          rangeStart={rangeStart}
-          rangeEnd={rangeEnd}
-        />
-      </div>
-
-      {/* 선택 날짜 매치카드 가로 스크롤 */}
-      <MatchRow games={dayGames} logos={logos} selectedDate={selectedDate} />
+      {/* 매치카드 한 줄 */}
+      {dayGames.length === 0 ? (
+        <div className="px-3 py-3 text-center text-[12px] text-ink-500 md:px-4">
+          {fmtShort(selectedDate)} 예정 경기 없음
+        </div>
+      ) : (
+        <div className="flex gap-2 overflow-x-auto px-3 py-2 [scrollbar-width:thin] md:px-4">
+          {dayGames.map((g, i) => (
+            <MatchCard key={`${g.date}-${g.time}-${i}`} game={g} logos={logos} />
+          ))}
+        </div>
+      )}
     </section>
   );
 }
 
-function MatchRow({
-  games,
-  logos,
-  selectedDate,
-}: {
-  games: RawGame[];
-  logos: Record<string, string | null>;
-  selectedDate: string;
-}) {
-  const scrollRef = useRef<HTMLDivElement>(null);
+function addDays(iso: string, delta: number): string {
+  const d = new Date(iso + "T00:00:00");
+  d.setDate(d.getDate() + delta);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
 
-  // 날짜 바뀌면 좌측으로 리셋
-  useEffect(() => {
-    if (scrollRef.current) scrollRef.current.scrollLeft = 0;
-  }, [selectedDate]);
+function fmtShort(iso: string): string {
+  const d = new Date(iso + "T00:00:00");
+  const dow = ["일", "월", "화", "수", "목", "금", "토"][d.getDay()];
+  return `${d.getMonth() + 1}/${d.getDate()}(${dow})`;
+}
 
-  if (games.length === 0) {
-    return (
-      <div className="px-4 py-6 text-center text-[13px] text-ink-500 md:px-6">
-        이 날 예정된 경기가 없습니다.
-      </div>
-    );
-  }
-
+function ArrowBtn({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void }) {
   return (
-    <div
-      ref={scrollRef}
-      className="flex gap-2 overflow-x-auto px-3 pb-4 pt-1 [scrollbar-width:thin] md:px-5"
+    <button
+      type="button"
+      onClick={onClick}
+      className="rounded-md border border-court-700 bg-court-800/60 px-1.5 py-1 text-[12px] text-ink-400 hover:border-court-500 hover:text-ink-100"
+      aria-label={dir === "prev" ? "이전 날짜" : "다음 날짜"}
     >
-      {games.map((g, i) => (
-        <MatchCard key={`${g.date}-${g.time}-${i}`} game={g} logos={logos} />
-      ))}
-    </div>
+      {dir === "prev" ? "←" : "→"}
+    </button>
+  );
+}
+
+function DayChip({
+  date,
+  label,
+  selected,
+  onClick,
+  hasGames,
+  emphasize,
+}: {
+  date: string;
+  label: string;
+  selected: boolean;
+  onClick: () => void;
+  hasGames: boolean;
+  emphasize?: boolean;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={[
+        "flex items-center gap-1 rounded-md border px-2 py-1 text-[12px] font-medium transition",
+        selected
+          ? "border-flame-500/60 bg-flame-500/15 text-flame-300"
+          : emphasize
+            ? "border-court-600 bg-court-800/60 text-ink-200 hover:border-court-500"
+            : "border-court-700 bg-court-800/40 text-ink-400 hover:border-court-600 hover:text-ink-200",
+      ].join(" ")}
+    >
+      <span>{label}</span>
+      <span className="stat-num text-ink-500">{fmtShort(date)}</span>
+      {hasGames && (
+        <span
+          className="h-1 w-1 rounded-full"
+          style={{ backgroundColor: selected ? "#fb923c" : "#64748b" }}
+        />
+      )}
+    </button>
   );
 }
 
@@ -175,25 +189,21 @@ function MatchCard({
   const homeWon = isFinal && (game.homeScore ?? 0) > (game.awayScore ?? 0);
   const awayWon = isFinal && (game.awayScore ?? 0) > (game.homeScore ?? 0);
 
-  const inner = (
-    <div className="flex h-full w-[220px] min-w-[220px] shrink-0 flex-col justify-between rounded-lg border border-court-700 bg-court-800/50 p-3 transition hover:border-court-500">
-      {/* 상단 — 태그 + 상태 */}
-      <div className="mb-2 flex items-center justify-between gap-1">
-        <span className="text-[10px] uppercase tracking-wider text-ink-500">
-          {game.tag}
-        </span>
-        <StatusChip game={game} isFinal={isFinal} isLive={isLive} />
-      </div>
+  // 경기 시작 시간 지났고 scheduled 면 "집계 대기"
+  const now = new Date();
+  const gameStart = new Date(`${game.date}T${game.time || "19:00"}:00`);
+  const pastButNotFinal = !isFinal && !isLive && gameStart.getTime() < now.getTime();
 
-      {/* 중단 — 양 팀 2행 */}
-      <div className="space-y-1.5">
+  const inner = (
+    <div className="flex h-full w-[180px] min-w-[180px] shrink-0 items-center gap-2 rounded-md border border-court-700 bg-court-800/50 px-2 py-1.5 transition hover:border-court-500">
+      {/* 좌측 — 양팀 스택 */}
+      <div className="min-w-0 flex-1 space-y-0.5">
         <TeamRow
           short={game.homeShort}
           color={homeColor}
           logo={homeLogo}
           score={isFinal ? game.homeScore : null}
           isWinner={homeWon}
-          isScheduled={!isFinal && !isLive}
         />
         <TeamRow
           short={game.awayShort}
@@ -201,26 +211,29 @@ function MatchCard({
           logo={awayLogo}
           score={isFinal ? game.awayScore : null}
           isWinner={awayWon}
-          isScheduled={!isFinal && !isLive}
         />
       </div>
-
-      {/* 하단 — 시간/카운트다운 or stadium */}
-      <div className="mt-2 flex items-center justify-between text-[11px] text-ink-500">
-        <span>{game.time || "—"}</span>
-        {!isFinal && !isLive && (
-          <span className="stat-num text-flame-400/80">
-            {countdownTo(game.date, game.time)}
+      {/* 우측 — 상태 또는 시간 */}
+      <div className="flex shrink-0 flex-col items-end gap-0.5 text-[10px]">
+        {isFinal ? (
+          <span className="rounded bg-court-900/60 px-1 py-[1px] text-ink-400">종료</span>
+        ) : isLive ? (
+          <span className="inline-flex items-center gap-1 rounded bg-buzzer-500/10 px-1 py-[1px] font-medium text-buzzer-400">
+            <span className="h-1 w-1 animate-pulse rounded-full bg-buzzer-500" />
+            LIVE
+          </span>
+        ) : pastButNotFinal ? (
+          <span className="rounded bg-ink-500/10 px-1 py-[1px] text-ink-500">집계 대기</span>
+        ) : (
+          <span className="rounded bg-flame-500/10 px-1 py-[1px] font-medium text-flame-400">
+            {game.time || "예정"}
           </span>
         )}
-        {isFinal && game.stadium && (
-          <span className="truncate text-ink-600">{game.stadium}</span>
-        )}
+        <span className="text-ink-600">{game.tag.replace("정규리그", "정규")}</span>
       </div>
     </div>
   );
 
-  // final 만 상세 링크
   if (isFinal) {
     return (
       <Link href={`/games/${gameToId(game)}`} className="shrink-0 block">
@@ -231,73 +244,40 @@ function MatchCard({
   return <div className="shrink-0">{inner}</div>;
 }
 
-function StatusChip({
-  game,
-  isFinal,
-  isLive,
-}: {
-  game: RawGame;
-  isFinal: boolean;
-  isLive: boolean;
-}) {
-  if (isFinal) {
-    return (
-      <span className="rounded border border-court-700 bg-court-900/60 px-1.5 py-0.5 text-[10px] text-ink-400">
-        종료
-      </span>
-    );
-  }
-  if (isLive) {
-    return (
-      <span className="inline-flex items-center gap-1 rounded border border-buzzer-500/40 bg-buzzer-500/10 px-1.5 py-0.5 text-[10px] font-medium text-buzzer-400">
-        <span className="h-1 w-1 animate-pulse rounded-full bg-buzzer-500" />
-        LIVE
-      </span>
-    );
-  }
-  return (
-    <span className="rounded border border-flame-500/30 bg-flame-500/10 px-1.5 py-0.5 text-[10px] font-medium text-flame-400">
-      {game.time || "예정"}
-    </span>
-  );
-}
-
 function TeamRow({
   short,
   color,
   logo,
   score,
   isWinner,
-  isScheduled,
 }: {
   short: string;
   color: string;
   logo: string | null;
   score: number | null;
   isWinner: boolean;
-  isScheduled: boolean;
 }) {
   return (
     <div
       className={[
-        "flex items-center justify-between gap-2",
+        "flex items-center justify-between gap-1.5",
         score != null && !isWinner ? "opacity-60" : "",
       ].join(" ")}
     >
-      <div className="flex min-w-0 items-center gap-1.5">
-        <div className="flex h-5 w-5 shrink-0 items-center justify-center">
+      <div className="flex min-w-0 items-center gap-1">
+        <div className="flex h-4 w-4 shrink-0 items-center justify-center">
           {logo ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={logo} alt={short} className="h-full w-full object-contain" />
           ) : (
             <span
-              className="h-2.5 w-2.5 rounded-full"
+              className="h-2 w-2 rounded-full"
               style={{ backgroundColor: color }}
             />
           )}
         </div>
         <span
-          className="truncate text-[14px] font-semibold"
+          className="truncate text-[12px] font-semibold"
           style={{ color: isWinner ? color : undefined }}
         >
           {short}
@@ -307,7 +287,7 @@ function TeamRow({
         {score != null ? (
           <span
             className={[
-              "stat-num text-[17px] font-bold",
+              "stat-num text-[14px] font-bold",
               isWinner ? "" : "text-ink-400",
             ].join(" ")}
             style={{ color: isWinner ? color : undefined }}
@@ -315,9 +295,7 @@ function TeamRow({
             {score}
           </span>
         ) : (
-          <span className={isScheduled ? "text-[13px] text-ink-500" : "text-[13px] text-ink-400"}>
-            —
-          </span>
+          <span className="text-[11px] text-ink-500">—</span>
         )}
       </div>
     </div>
