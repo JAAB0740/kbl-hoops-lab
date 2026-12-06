@@ -7,9 +7,9 @@
     color-scheme: dark;
   }
 
-  /* Base font-size 16 → 19. Tailwind 의 rem 값이 모두 ~19% 비례 커짐 — 강한 가독성 향상. */
+  /* Base font-size 14 — 데이터 밀도 우선(dense dashboard). 기존 19 에서 축소. */
   html {
-    font-size: 19px;
+    font-size: 14px;
   }
 
   html,
@@ -33,11 +33,11 @@
 
 @layer components {
   .card {
-    @apply rounded-xl border border-court-700/80 bg-court-800/60 backdrop-blur-sm;
+    @apply rounded-lg border border-court-700/80 bg-court-800/60 backdrop-blur-sm;
   }
 
   .card-elevated {
-    @apply rounded-xl border border-court-700 bg-court-700/50;
+    @apply rounded-lg border border-court-700 bg-court-700/50;
   }
 
   .chip {

@@ -50,7 +50,7 @@ export function Scoreboard({
     <section className="card overflow-hidden">
       {/* 상단 compact 바 */}
       <div className="flex items-center gap-2 border-b border-court-700/60 bg-gradient-to-r from-flame-500/10 via-court-900/0 to-hoop-500/10 px-3 py-2 md:px-4">
-        <span className="chip border-flame-500/40 bg-flame-500/15 text-flame-400">
+        <span className="chip hidden border-flame-500/40 bg-flame-500/15 text-flame-400 md:inline-flex">
           <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
           SCOREBOARD
         </span>
@@ -161,7 +161,7 @@ function DayChip({
       ].join(" ")}
     >
       <span>{label}</span>
-      <span className="stat-num text-ink-500">{fmtShort(date)}</span>
+      <span className="stat-num hidden text-ink-500 md:inline">{fmtShort(date)}</span>
       {hasGames && (
         <span
           className="h-1 w-1 rounded-full"

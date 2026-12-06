@@ -196,12 +196,11 @@ export default function DashboardPage() {
 
         {/* 3) LEAGUE PULSE */}
         <section className="mb-3">
-          <div className="mb-1.5 flex items-baseline gap-2">
+          <div className="mb-1.5">
             <span className="chip border-neon-500/40 bg-neon-500/15 text-neon-400">
               <span className="h-1.5 w-1.5 rounded-full bg-neon-500" />
               LEAGUE PULSE
             </span>
-            <span className="text-[12px] text-ink-500">현재 리그의 맥박</span>
           </div>
           <HeroCards cards={heroCards} />
         </section>
