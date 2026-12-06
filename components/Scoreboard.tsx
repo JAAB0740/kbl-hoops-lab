@@ -48,47 +48,62 @@ export function Scoreboard({
 
   return (
     <section className="card overflow-hidden">
-      {/* 상단 compact 바 */}
-      <div className="flex items-center gap-2 border-b border-court-700/60 bg-gradient-to-r from-flame-500/10 via-court-900/0 to-hoop-500/10 px-3 py-2 md:px-4">
-        <span className="chip hidden border-flame-500/40 bg-flame-500/15 text-flame-400 md:inline-flex">
-          <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
-          SCOREBOARD
-        </span>
-
-        {/* 중앙: ← chip chip chip → */}
-        <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
-          <ArrowBtn dir="prev" onClick={() => setSelectedDate(prevDate)} />
-          <DayChip
-            date={yesterday}
-            label="어제"
-            selected={selectedDate === yesterday}
-            onClick={() => setSelectedDate(yesterday)}
-            hasGames={byDate.has(yesterday)}
-          />
-          <DayChip
-            date={todayKey}
-            label="오늘"
-            selected={selectedDate === todayKey}
-            onClick={() => setSelectedDate(todayKey)}
-            hasGames={byDate.has(todayKey)}
-            emphasize
-          />
-          <DayChip
-            date={tomorrow}
-            label="내일"
-            selected={selectedDate === tomorrow}
-            onClick={() => setSelectedDate(tomorrow)}
-            hasGames={byDate.has(tomorrow)}
-          />
-          <ArrowBtn dir="next" onClick={() => setSelectedDate(nextDate)} />
+      {/* 상단 bar */}
+      <div className="border-b border-court-700/60 bg-gradient-to-r from-flame-500/10 via-court-900/0 to-hoop-500/10 px-3 py-2 md:px-4">
+        {/* 모바일 — 2-row */}
+        <div className="md:hidden">
+          <div className="mb-2 flex items-center justify-between gap-2">
+            <span className="chip border-flame-500/40 bg-flame-500/15 text-flame-400">
+              <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
+              SCOREBOARD
+            </span>
+            <Link
+              href="/games"
+              className="shrink-0 text-[12px] font-medium text-flame-400 hover:text-flame-300"
+            >
+              전체 일정 →
+            </Link>
+          </div>
+          <div className="flex items-center justify-center gap-1">
+            <DayNavRow
+              prev={() => setSelectedDate(prevDate)}
+              next={() => setSelectedDate(nextDate)}
+              yesterday={yesterday}
+              today={todayKey}
+              tomorrow={tomorrow}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              byDate={byDate}
+            />
+          </div>
         </div>
 
-        <Link
-          href="/games"
-          className="shrink-0 text-[12px] font-medium text-flame-400 hover:text-flame-300"
-        >
-          전체 일정 →
-        </Link>
+        {/* 데스크탑 — 1-row */}
+        <div className="hidden items-center gap-2 md:flex">
+          <span className="chip border-flame-500/40 bg-flame-500/15 text-flame-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-flame-500" />
+            SCOREBOARD
+          </span>
+          <div className="flex min-w-0 flex-1 items-center justify-center gap-1">
+            <DayNavRow
+              prev={() => setSelectedDate(prevDate)}
+              next={() => setSelectedDate(nextDate)}
+              yesterday={yesterday}
+              today={todayKey}
+              tomorrow={tomorrow}
+              selectedDate={selectedDate}
+              setSelectedDate={setSelectedDate}
+              byDate={byDate}
+              showFmt
+            />
+          </div>
+          <Link
+            href="/games"
+            className="shrink-0 text-[12px] font-medium text-flame-400 hover:text-flame-300"
+          >
+            전체 일정 →
+          </Link>
+        </div>
       </div>
 
       {/* 매치카드 한 줄 */}
@@ -132,6 +147,60 @@ function ArrowBtn({ dir, onClick }: { dir: "prev" | "next"; onClick: () => void 
   );
 }
 
+function DayNavRow({
+  prev,
+  next,
+  yesterday,
+  today,
+  tomorrow,
+  selectedDate,
+  setSelectedDate,
+  byDate,
+  showFmt,
+}: {
+  prev: () => void;
+  next: () => void;
+  yesterday: string;
+  today: string;
+  tomorrow: string;
+  selectedDate: string;
+  setSelectedDate: (d: string) => void;
+  byDate: Map<string, RawGame[]>;
+  showFmt?: boolean;
+}) {
+  return (
+    <>
+      <ArrowBtn dir="prev" onClick={prev} />
+      <DayChip
+        date={yesterday}
+        label="어제"
+        selected={selectedDate === yesterday}
+        onClick={() => setSelectedDate(yesterday)}
+        hasGames={byDate.has(yesterday)}
+        showFmt={showFmt}
+      />
+      <DayChip
+        date={today}
+        label="오늘"
+        selected={selectedDate === today}
+        onClick={() => setSelectedDate(today)}
+        hasGames={byDate.has(today)}
+        emphasize
+        showFmt={showFmt}
+      />
+      <DayChip
+        date={tomorrow}
+        label="내일"
+        selected={selectedDate === tomorrow}
+        onClick={() => setSelectedDate(tomorrow)}
+        hasGames={byDate.has(tomorrow)}
+        showFmt={showFmt}
+      />
+      <ArrowBtn dir="next" onClick={next} />
+    </>
+  );
+}
+
 function DayChip({
   date,
   label,
@@ -139,6 +208,7 @@ function DayChip({
   onClick,
   hasGames,
   emphasize,
+  showFmt,
 }: {
   date: string;
   label: string;
@@ -146,13 +216,14 @@ function DayChip({
   onClick: () => void;
   hasGames: boolean;
   emphasize?: boolean;
+  showFmt?: boolean;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
       className={[
-        "flex items-center gap-1 rounded-md border px-2 py-1 text-[12px] font-medium transition",
+        "flex items-center gap-1 whitespace-nowrap rounded-md border px-2 py-1 text-[12px] font-medium transition",
         selected
           ? "border-flame-500/60 bg-flame-500/15 text-flame-300"
           : emphasize
@@ -161,7 +232,7 @@ function DayChip({
       ].join(" ")}
     >
       <span>{label}</span>
-      <span className="stat-num hidden text-ink-500 md:inline">{fmtShort(date)}</span>
+      {showFmt && <span className="stat-num text-ink-500">{fmtShort(date)}</span>}
       {hasGames && (
         <span
           className="h-1 w-1 rounded-full"
