@@ -188,7 +188,7 @@ export default function DashboardPage() {
 
         {/* 2) SCOREBOARD */}
         <section className="mb-3">
-          <Scoreboard games={ALL_GAMES} logos={logos} />
+          <Scoreboard games={ALL_GAMES} logos={logos} todayKey={nowKey} />
         </section>
 
         {/* 3) LEAGUE PULSE */}

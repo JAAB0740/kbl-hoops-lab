@@ -18,15 +18,13 @@ import { gameToId, groupByDate, type RawGame } from "@/lib/gamesUtil";
 export function Scoreboard({
   games,
   logos,
+  todayKey,
 }: {
   games: RawGame[];
   logos: Record<string, string | null>;
+  /** 서버에서 KST 기준으로 계산해 전달 — hydration mismatch 방지 */
+  todayKey: string;
 }) {
-  const todayKey = useMemo(() => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }, []);
-
   const byDate = useMemo(() => groupByDate(games), [games]);
 
   const initialDate = useMemo(() => {
@@ -261,9 +259,10 @@ function MatchCard({
   const awayWon = isFinal && (game.awayScore ?? 0) > (game.homeScore ?? 0);
 
   // 경기 시작 시간 지났고 scheduled 면 "집계 대기"
-  const now = new Date();
-  const gameStart = new Date(`${game.date}T${game.time || "19:00"}:00`);
-  const pastButNotFinal = !isFinal && !isLive && gameStart.getTime() < now.getTime();
+  // KST 명시로 server(UTC) vs client(KST) 파싱 불일치 → hydration mismatch 방지
+  const now = Date.now();
+  const gameStart = new Date(`${game.date}T${game.time || "19:00"}:00+09:00`).getTime();
+  const pastButNotFinal = !isFinal && !isLive && gameStart < now;
 
   const inner = (
     <div className="flex h-full w-[180px] min-w-[180px] shrink-0 items-center gap-2 rounded-md px-2 py-1.5 transition hover:bg-court-700/40">
