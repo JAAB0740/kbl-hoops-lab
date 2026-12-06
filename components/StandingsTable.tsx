@@ -14,8 +14,8 @@ export function StandingsTable({ rows, take = 6 }: Props) {
     <div className="card p-5">
       <div className="mb-4 flex items-center justify-between">
         <div>
-          <h3 className="text-sm font-semibold text-ink-50">정규리그 TOP {take}</h3>
-          <p className="mt-0.5 text-[14px] text-ink-500">
+          <h2 className="text-[16px] font-semibold tracking-tight text-ink-50">정규리그 TOP {take}</h2>
+          <p className="mt-0.5 text-[13px] text-ink-400">
             {seasonLabel()} · 주황색은 4강 직행, 청록은 6강 PO
           </p>
         </div>
@@ -27,10 +27,10 @@ export function StandingsTable({ rows, take = 6 }: Props) {
         </Link>
       </div>
 
-      <div className="overflow-hidden rounded-lg border border-court-700/70">
+      <div className="-mx-1 overflow-x-auto">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-court-900/70 text-[14px] uppercase tracking-[0.1em] text-ink-500">
+            <tr className="bg-court-900/70 text-[13px] uppercase tracking-[0.08em] text-ink-400">
               <th className="py-2.5 pl-3 text-left font-medium">#</th>
               <th className="py-2.5 text-left font-medium">팀</th>
               <th className="py-2.5 text-right font-medium">승</th>

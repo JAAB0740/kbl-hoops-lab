@@ -52,6 +52,8 @@ export interface HeroCard {
   caption: string;
   /** 우상단 보조 chip */
   badge?: string;
+  /** badge hover 설명 (약어 풀이용) */
+  badgeTitle?: string;
   /** 클릭 시 이동 (없으면 클릭 비활성) */
   href?: string;
   /** 팀 short — 컬러용 (TEAM_COLORS 매핑) */
@@ -357,6 +359,7 @@ function buildPlayerOfNight(status: SeasonStatus): HeroCard {
     main: `${top.pname} · ${top.teamShort}`,
     caption: `${statLine} · ${fmtKDate(latestDate)} ${top.tag} vs ${top.opponent}`,
     badge: `GS ${top.gs.toFixed(1)}`,
+    badgeTitle: "Game Score (득점·리바·어시 종합 활약 지표)",
     href: `/players/${top.pcode}`,
     teamShort: top.teamShort,
     tone: "flame",

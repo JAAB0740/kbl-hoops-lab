@@ -80,17 +80,18 @@ function HeroCardView({ card: c }: { card: HeroCard }) {
 
       {/* 헤더: 아이콘 + title + 우상단 badge */}
       <div className="relative flex items-start justify-between gap-2">
-        <div className="flex items-center gap-1.5">
+        <div className="flex min-w-0 items-center gap-1.5">
           <span className="text-lg" aria-hidden>
             {c.icon}
           </span>
-          <span className="text-[13px] font-medium uppercase tracking-[0.1em] text-ink-500">
+          <span className="truncate text-[12px] font-medium uppercase tracking-[0.06em] text-ink-400">
             {c.title}
           </span>
         </div>
         {c.badge && (
           <span
-            className={`inline-flex items-center rounded-md border px-2 py-0.5 text-[11px] font-medium ${badgeCls}`}
+            title={c.badgeTitle}
+            className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md border px-2 py-0.5 text-[11px] font-medium ${badgeCls}`}
           >
             {c.badge}
           </span>
@@ -108,7 +109,7 @@ function HeroCardView({ card: c }: { card: HeroCard }) {
               {c.value ?? "—"}
             </span>
             {c.unit && (
-              <span className="text-[12px] text-ink-500">{c.unit}</span>
+              <span className="text-[12px] font-medium uppercase tracking-wide text-ink-400">{c.unit}</span>
             )}
           </div>
         )}

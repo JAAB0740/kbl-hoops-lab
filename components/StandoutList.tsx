@@ -63,20 +63,20 @@ function Row({ s }: { s: PlayerStandoutWithGame }) {
           >
             {s.pname}
           </Link>
-          <span className="text-[11px] text-ink-500">
+          <span className="text-[11px] text-ink-400">
             {s.teamShort} · vs {s.gameContext.opponent}
           </span>
         </div>
-        <div className="truncate text-[11px] text-ink-500">{s.stat}</div>
+        <div className="truncate text-[11px] text-ink-400">{s.stat}</div>
       </div>
       <div className="shrink-0 text-right">
         <div className="stat-num text-[14px] font-bold text-ink-50">
           {s.fmtValue(s.gameValue)}
         </div>
-        <div className={`stat-num text-[11px] font-semibold ${deltaTone}`}>
+        <div className={`stat-num text-[12px] font-semibold ${deltaTone}`}>
           {sign}
           {s.fmtValue(Math.abs(s.delta)).replace(/^[+−-]/, "")}
-          <span className="ml-0.5 text-[10px] text-ink-500">vs 평균</span>
+          <span className="ml-1 text-[11px] font-normal text-ink-400">vs 평균</span>
         </div>
       </div>
     </li>

@@ -97,11 +97,10 @@ export function MatchupLab({
         )}
 
         {active.highlights.length > 0 && (
-          <ul className="space-y-1 rounded-md border border-court-700/60 bg-court-800/40 px-2.5 py-2">
+          <ul className="space-y-1.5 border-l-2 border-flame-500/50 pl-2.5">
             {active.highlights.slice(0, 2).map((h, i) => (
-              <li key={i} className="flex items-start gap-1.5 text-[12px] text-ink-100">
-                <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-flame-500" />
-                <span className="line-clamp-2">{h}</span>
+              <li key={i} className="text-[12px] leading-snug text-ink-100 line-clamp-2">
+                {h}
               </li>
             ))}
           </ul>
@@ -145,14 +144,14 @@ function TeamsHeader({
       <div className="shrink-0 text-center">
         <div className="stat-num text-[13px] font-bold text-ink-300">VS</div>
         {data.h2h.count > 0 ? (
-          <div className="mt-0.5 text-[10px] text-ink-500">
+          <div className="mt-0.5 text-[11px] text-ink-400">
             H2H{" "}
             <span className="stat-num" style={{ color: homeColor }}>{data.h2h.aWins}</span>
             {"-"}
             <span className="stat-num" style={{ color: awayColor }}>{data.h2h.bWins}</span>
           </div>
         ) : (
-          <div className="mt-0.5 text-[10px] text-ink-500">첫 맞대결</div>
+          <div className="mt-0.5 text-[11px] text-ink-400">첫 맞대결</div>
         )}
       </div>
       <TeamCol
@@ -307,7 +306,7 @@ function StyleRow({
         {fmt(home)}
       </span>
       <div className="relative">
-        <div className="text-[10px] text-ink-500">{label}</div>
+        <div className="text-[11px] font-medium text-ink-400">{label}</div>
         <div className="relative mt-0.5 h-1.5 rounded bg-court-800">
           <span className="absolute left-1/2 top-[-2px] h-[9px] w-px bg-court-600" />
           <span

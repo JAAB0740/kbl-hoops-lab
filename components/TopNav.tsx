@@ -60,35 +60,41 @@ export function TopNav() {
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="hidden text-[14px] font-medium tracking-widest text-ink-500 sm:inline">
+            <span className="hidden text-[14px] font-medium tracking-widest text-ink-400 sm:inline">
               {seasonLabel()} 정규리그
             </span>
             <div className="flex items-center gap-1.5 rounded-md border border-court-700 bg-court-800/70 px-2.5 py-1.5">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-buzzer-500" />
+              <span className="h-1.5 w-1.5 rounded-full bg-buzzer-500" aria-hidden />
               <span className="text-[14px] font-medium text-ink-100">{status.shortChip}</span>
             </div>
           </div>
         </div>
 
-        {/* 2행: 모바일 NAV (md 미만에서만 표시) — 가로 스크롤 가능 */}
-        <nav className="md:hidden -mx-3 border-t border-court-700/40 overflow-x-auto scrollbar-none">
-          <div className="flex items-center gap-1 px-3 py-2 whitespace-nowrap">
-            {NAV.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={[
-                  "shrink-0 rounded-md px-2.5 py-1 text-[15px] font-medium transition-colors",
-                  isActive(pathname, item.href)
-                    ? "bg-flame-500/15 text-flame-400 ring-1 ring-flame-500/30"
-                    : "text-ink-300 hover:bg-court-700/40 hover:text-ink-50",
-                ].join(" ")}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-        </nav>
+        {/* 2행: 모바일 NAV (md 미만에서만 표시) — 가로 스크롤 + 우측 fade 힌트 */}
+        <div className="relative md:hidden -mx-3 border-t border-court-700/40">
+          <nav className="overflow-x-auto scrollbar-none">
+            <div className="flex items-center gap-1 px-3 py-2 whitespace-nowrap">
+              {NAV.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={[
+                    "shrink-0 rounded-md px-2.5 py-1 text-[15px] font-medium transition-colors",
+                    isActive(pathname, item.href)
+                      ? "bg-flame-500/15 text-flame-400 ring-1 ring-flame-500/30"
+                      : "text-ink-300 hover:bg-court-700/40 hover:text-ink-50",
+                  ].join(" ")}
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+          <span
+            aria-hidden
+            className="pointer-events-none absolute right-0 top-0 h-full w-8 bg-gradient-to-l from-court-950 to-transparent"
+          />
+        </div>
       </div>
     </header>
   );

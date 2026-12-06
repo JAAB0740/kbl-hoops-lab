@@ -153,15 +153,12 @@ export default function DashboardPage() {
                 {hero.title}
               </h1>
             </div>
-            <div className="flex items-center gap-2 text-[12px] text-ink-500">
+            <div className="flex items-center gap-2 text-[12px] text-ink-400">
               <span className="inline-flex items-center gap-1.5">
-                <span className="relative inline-flex h-1.5 w-1.5">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-hoop-500 opacity-60" />
-                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-hoop-500" />
-                </span>
-                <span>업데이트</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-ink-500" aria-hidden />
+                <span>평일 21:30 · 주말 16:30 갱신</span>
               </span>
-              <span className="stat-num text-ink-300">
+              <span className="stat-num text-ink-200">
                 {fmtFetchedAt((gamesJson as { fetchedAt?: string }).fetchedAt)}
               </span>
             </div>
@@ -181,7 +178,7 @@ export default function DashboardPage() {
                 >
                   {s.label}
                   {s.code === current.code && (
-                    <span className="ml-1 text-[10px] text-ink-500">· 진행 중</span>
+                    <span className="ml-1 text-[11px] text-ink-300">· 진행 중</span>
                   )}
                 </Link>
               ))}
@@ -251,7 +248,7 @@ export default function DashboardPage() {
         {/* Footer + ABOUT 통합 */}
         <footer className="mt-4 border-t border-court-700/60 pt-4">
           <CreatorCard />
-          <p className="mt-3 text-center text-[12px] text-ink-500">
+          <p className="mt-3 text-center text-[12px] text-ink-400">
             데이터 출처: KBL 공식 API · 평일 21:30 / 주말 16:30 자동 갱신
           </p>
         </footer>
@@ -285,7 +282,7 @@ function MatchupPendingCard({
         MATCHUP LAB
       </span>
       <div className="text-[14px] font-semibold text-ink-100">{title}</div>
-      <div className="mt-1 text-[12px] text-ink-500">{caption}</div>
+      <div className="mt-1 text-[12px] text-ink-400">{caption}</div>
     </section>
   );
 }

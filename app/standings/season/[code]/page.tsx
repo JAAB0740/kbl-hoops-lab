@@ -82,7 +82,7 @@ export default function StandingsSeasonPage({ params }: Params) {
         {data.hasData && (
           <section
             className={[
-              "-mx-6 mb-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2",
+              "-mx-3 mb-8 flex snap-x snap-mandatory gap-3 overflow-x-auto px-3 pb-2",
               "[&::-webkit-scrollbar]:hidden [scrollbar-width:none]",
               "md:mx-0 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0",
             ].join(" ")}

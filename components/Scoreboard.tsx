@@ -232,7 +232,7 @@ function DayChip({
       ].join(" ")}
     >
       <span>{label}</span>
-      {showFmt && <span className="stat-num text-ink-500">{fmtShort(date)}</span>}
+      {showFmt && <span className="stat-num text-ink-400">{fmtShort(date)}</span>}
       {hasGames && (
         <span
           className="h-1 w-1 rounded-full"
@@ -266,7 +266,7 @@ function MatchCard({
   const pastButNotFinal = !isFinal && !isLive && gameStart.getTime() < now.getTime();
 
   const inner = (
-    <div className="flex h-full w-[180px] min-w-[180px] shrink-0 items-center gap-2 rounded-md border border-court-700 bg-court-800/50 px-2 py-1.5 transition hover:border-court-500">
+    <div className="flex h-full w-[180px] min-w-[180px] shrink-0 items-center gap-2 rounded-md px-2 py-1.5 transition hover:bg-court-700/40">
       {/* 좌측 — 양팀 스택 */}
       <div className="min-w-0 flex-1 space-y-0.5">
         <TeamRow
@@ -285,7 +285,7 @@ function MatchCard({
         />
       </div>
       {/* 우측 — 상태 또는 시간 */}
-      <div className="flex shrink-0 flex-col items-end gap-0.5 text-[10px]">
+      <div className="flex shrink-0 flex-col items-end gap-0.5 text-[11px]">
         {isFinal ? (
           <span className="rounded bg-court-900/60 px-1 py-[1px] text-ink-400">종료</span>
         ) : isLive ? (
@@ -294,7 +294,7 @@ function MatchCard({
             LIVE
           </span>
         ) : pastButNotFinal ? (
-          <span className="rounded bg-ink-500/10 px-1 py-[1px] text-ink-500">집계 대기</span>
+          <span className="rounded bg-ink-500/15 px-1 py-[1px] text-ink-300">집계 대기</span>
         ) : (
           <span className="rounded bg-flame-500/10 px-1 py-[1px] font-medium text-flame-400">
             {game.time || "예정"}
@@ -347,10 +347,7 @@ function TeamRow({
             />
           )}
         </div>
-        <span
-          className="truncate text-[12px] font-semibold"
-          style={{ color: isWinner ? color : undefined }}
-        >
+        <span className="truncate text-[12px] font-semibold text-ink-50">
           {short}
         </span>
       </div>
@@ -359,14 +356,13 @@ function TeamRow({
           <span
             className={[
               "stat-num text-[14px] font-bold",
-              isWinner ? "" : "text-ink-400",
+              isWinner ? "text-ink-50" : "text-ink-400",
             ].join(" ")}
-            style={{ color: isWinner ? color : undefined }}
           >
             {score}
           </span>
         ) : (
-          <span className="text-[11px] text-ink-500">—</span>
+          <span className="text-[11px] text-ink-400">—</span>
         )}
       </div>
     </div>

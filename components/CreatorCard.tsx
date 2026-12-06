@@ -11,7 +11,7 @@ export function CreatorCard() {
           <span className="chip border-flame-500/40 bg-flame-500/15 text-flame-400">
             ABOUT
           </span>
-          <span className="text-[14px] uppercase tracking-[0.12em] text-ink-500">
+          <span className="text-[14px] uppercase tracking-[0.12em] text-ink-400">
             제작자
           </span>
         </div>
@@ -26,7 +26,7 @@ export function CreatorCard() {
       </div>
 
       <div className="border-t border-court-700/60 px-5 py-4">
-        <div className="text-[13px] uppercase tracking-[0.12em] text-ink-500">
+        <div className="text-[13px] uppercase tracking-[0.12em] text-ink-400">
           연락처
         </div>
         <div className="mt-2 space-y-1.5">
@@ -39,7 +39,7 @@ export function CreatorCard() {
         </div>
       </div>
 
-      <div className="border-t border-court-700/60 bg-court-900/40 px-5 py-3 text-[13px] text-ink-500">
+      <div className="border-t border-court-700/60 bg-court-900/40 px-5 py-3 text-[13px] text-ink-400">
         주요 기능: 순위·팀·선수·일정·플레이오프·박스스코어·게임로그
       </div>
     </aside>
@@ -77,7 +77,7 @@ function ExternalLink({
         <span className="block text-[15px] font-medium text-ink-100 group-hover:text-flame-400">
           {label}
         </span>
-        <span className="block text-[13px] text-ink-500 truncate">{sub}</span>
+        <span className="block text-[13px] text-ink-400 truncate">{sub}</span>
       </span>
       <span className="text-ink-500 transition group-hover:text-ink-300">↗</span>
     </a>
