@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { TEAM_COLORS } from "@/lib/data";
-import { gameToId, groupByDate, type RawGame } from "@/lib/gamesUtil";
+import { gameState, gameToId, groupByDate, type RawGame } from "@/lib/gamesUtil";
 
 /**
  * 컴팩트 SCOREBOARD — 홈 상단 one-row.
@@ -253,16 +253,12 @@ function MatchCard({
   const homeLogo = logos[game.homeShort] ?? null;
   const awayLogo = logos[game.awayShort] ?? null;
 
-  const isFinal = game.status === "final";
-  const isLive = game.status === "live";
+  const state = gameState(game);
+  const isFinal = state === "final";
+  const isLive = state === "live";
+  const pastButNotFinal = state === "pending";
   const homeWon = isFinal && (game.homeScore ?? 0) > (game.awayScore ?? 0);
   const awayWon = isFinal && (game.awayScore ?? 0) > (game.homeScore ?? 0);
-
-  // 경기 시작 시간 지났고 scheduled 면 "집계 대기"
-  // KST 명시로 server(UTC) vs client(KST) 파싱 불일치 → hydration mismatch 방지
-  const now = Date.now();
-  const gameStart = new Date(`${game.date}T${game.time || "19:00"}:00+09:00`).getTime();
-  const pastButNotFinal = !isFinal && !isLive && gameStart < now;
 
   const inner = (
     <div className="flex h-full w-[180px] min-w-[180px] shrink-0 items-center gap-2 rounded-md px-2 py-1.5 transition hover:bg-court-700/40">

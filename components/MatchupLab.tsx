@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { TEAM_COLORS } from "@/lib/data";
-import { fmtDate, type RawGame } from "@/lib/gamesUtil";
+import { fmtDate, gameHref, type RawGame } from "@/lib/gamesUtil";
 import type { TeamStyle } from "@/lib/teamStyle";
 
 export interface MatchupData {
@@ -31,9 +31,11 @@ export interface MatchupData {
 export function MatchupLab({
   matchups,
   logos,
+  seasonCode,
 }: {
   matchups: MatchupData[];
   logos: Record<string, string | null>;
+  seasonCode: string;
 }) {
   const [idx, setIdx] = useState(0);
   if (matchups.length === 0) return null;
@@ -53,10 +55,10 @@ export function MatchupLab({
           {fmtDate(active.game.date)} · {active.game.time}
         </span>
         <Link
-          href="/compare"
+          href={`/compare/season/${seasonCode}?mode=team&a=${encodeURIComponent(active.game.homeShort)}&b=${encodeURIComponent(active.game.awayShort)}`}
           className="shrink-0 text-[12px] font-medium text-flame-400 hover:text-flame-300"
         >
-          팀 비교 →
+          이 두 팀 비교 →
         </Link>
       </div>
 
@@ -97,18 +99,14 @@ export function MatchupLab({
         )}
 
         {active.highlights.length > 0 && (
-          <ul className="space-y-1.5 border-l-2 border-flame-500/50 pl-2.5">
-            {active.highlights.slice(0, 2).map((h, i) => (
-              <li key={i} className="text-[12px] leading-snug text-ink-100 line-clamp-2">
-                {h}
-              </li>
-            ))}
-          </ul>
+          <p className="border-l-2 border-flame-500/50 pl-2.5 text-[12px] leading-snug text-ink-100 line-clamp-2">
+            {active.highlights[0]}
+          </p>
         )}
 
         <div className="mt-auto flex justify-end">
           <Link
-            href={`/games/${encodeURIComponent(active.game.date.replace(/-/g, ""))}-${(active.game.time || "0000").replace(":", "")}-${encodeURIComponent(active.game.homeShort)}-${encodeURIComponent(active.game.awayShort)}`}
+            href={gameHref(seasonCode, active.game)}
             className="rounded-md border border-flame-500/40 bg-flame-500/10 px-2.5 py-1 text-[12px] font-medium text-flame-400 hover:bg-flame-500/20"
           >
             경기 상세 →

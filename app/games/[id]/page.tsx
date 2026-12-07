@@ -6,6 +6,7 @@ import {
   ALL_GAMES,
   fmtDate,
   findGameById,
+  gameState,
   gameToId,
   headToHead,
   standingsAsOf,
@@ -62,7 +63,13 @@ export default function GameDetailPage({ params }: Props) {
     game.time,
   );
 
-  const isFinal = game.status === "final";
+  const state = gameState(game);
+  const isFinal = state === "final";
+  const stateLabel =
+    state === "final" ? "종료"
+    : state === "live" ? "진행 중"
+    : state === "pending" ? "집계 대기"
+    : "예정";
 
   // 경기 시점 기준 정규시즌 W-L + 순위
   const standingsAtTime = standingsAsOf(game.date, game.time);
@@ -155,14 +162,16 @@ export default function GameDetailPage({ params }: Props) {
             <span
               className={[
                 "chip",
-                isFinal
+                state === "final"
                   ? "border-court-700 bg-court-800/60 text-ink-400"
-                  : game.status === "live"
+                  : state === "live"
                     ? "border-buzzer-500/40 bg-buzzer-500/10 text-buzzer-400"
-                    : "border-flame-500/30 bg-flame-500/10 text-flame-400",
+                    : state === "pending"
+                      ? "border-ink-500/30 bg-ink-500/15 text-ink-300"
+                      : "border-flame-500/30 bg-flame-500/10 text-flame-400",
               ].join(" ")}
             >
-              {isFinal ? "종료" : game.status === "live" ? "진행 중" : "예정"}
+              {stateLabel}
             </span>
           </div>
 

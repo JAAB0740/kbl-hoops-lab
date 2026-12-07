@@ -5,6 +5,7 @@ import { teamLogoSrc } from "@/lib/teamLogos";
 import {
   findGameById,
   fmtDate,
+  gameState,
   gameToId,
   headToHead,
   teamRecentForm,
@@ -63,7 +64,13 @@ export default function GameSeasonDetailPage({ params }: Props) {
     seasonGames,
   );
 
-  const isFinal = game.status === "final";
+  const state = gameState(game);
+  const isFinal = state === "final";
+  const stateLabel =
+    state === "final" ? "종료"
+    : state === "live" ? "진행 중"
+    : state === "pending" ? "집계 대기"
+    : "예정";
 
   // 시리즈 (PO일 때)
   const seriesGames = game.tag !== "정규리그"
@@ -150,12 +157,16 @@ export default function GameSeasonDetailPage({ params }: Props) {
             <span
               className={[
                 "chip",
-                isFinal
+                state === "final"
                   ? "border-court-700 bg-court-800/60 text-ink-400"
-                  : "border-flame-500/30 bg-flame-500/10 text-flame-400",
+                  : state === "live"
+                    ? "border-buzzer-500/40 bg-buzzer-500/10 text-buzzer-400"
+                    : state === "pending"
+                      ? "border-ink-500/30 bg-ink-500/15 text-ink-300"
+                      : "border-flame-500/30 bg-flame-500/10 text-flame-400",
               ].join(" ")}
             >
-              {isFinal ? "종료" : "예정"}
+              {stateLabel}
             </span>
           </div>
 

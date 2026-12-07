@@ -183,9 +183,6 @@ export function PlayersExplorer({
 
   return (
     <div className="space-y-6">
-      {/* 산점도 (위) */}
-      <CustomScatter players={players} />
-
       {/* 필터 카드 — 팀 페이지와 동일한 행 기반 토글 */}
       <div className="card p-5">
         <div className="mb-4 flex flex-wrap items-baseline justify-between gap-3">
@@ -428,10 +425,13 @@ export function PlayersExplorer({
         </div>
       </div>
 
-      {/* 테이블 */}
+      {/* 테이블 — 검색/정렬이 산점도보다 위에 오도록 배치 */}
       <section className="card p-5">
         <PlayersTable players={players} statMode={statMode} linkSeasonCode={linkSeasonCode} />
       </section>
+
+      {/* 산점도 (아래) — 시각 탐색용 보조 패널 */}
+      <CustomScatter players={players} />
     </div>
   );
 }

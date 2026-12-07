@@ -412,6 +412,25 @@ export function fmtDate(d: string): string {
   return `${m}월 ${day}일 (${dow})`;
 }
 
+/**
+ * 경기 상태 — 홈·일정·상세 공통 사용.
+ *  - final:     status === "final" (업스트림이 종료 확정)
+ *  - live:      status === "live"
+ *  - pending:   예정시각 지났는데 아직 final/live 로 들어오지 않음 (KBL 측 집계 지연 또는 원격 피드 반영 전)
+ *  - scheduled: 예정시각이 아직 미래
+ * 라벨은 호출자가 context 에 맞게 포맷 (pill 은 "LIVE", 본문은 "진행 중").
+ */
+export function gameState(
+  g: Pick<RawGame, "status" | "date" | "time">,
+  nowMs: number = Date.now(),
+): "final" | "live" | "pending" | "scheduled" {
+  if (g.status === "final") return "final";
+  if (g.status === "live") return "live";
+  // KST 명시 — server(UTC) vs client(KST) 파싱 불일치 방지
+  const start = new Date(`${g.date}T${g.time || "19:00"}:00+09:00`).getTime();
+  return start < nowMs ? "pending" : "scheduled";
+}
+
 /** 카운트다운 텍스트 */
 export function countdownTo(d: string, t: string): string {
   const target = new Date(`${d}T${t || "19:00"}:00`);

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { HAS_REAL_TEAM_STATS, TEAM_STATS } from "@/lib/data";
 import type { RawPlayer, TeamFullStats } from "@/lib/data";
 import type { TeamStanding } from "@/lib/types";
@@ -102,9 +103,8 @@ export function CompareClient({
   const teamStats = teamStatsOverride ?? TEAM_STATS;
   const hasRealTeamStats = hasRealTeamStatsOverride ?? HAS_REAL_TEAM_STATS;
   const seasonLbl = seasonLabelText ?? seasonLabel();
-  const [mode, setMode] = useState<Mode>("team");
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
+  const searchParams = useSearchParams();
+  const router = useRouter();
 
   // ─── 선택지 구성 ─────────────────────────────────
   const teamOptions = useMemo(
@@ -120,10 +120,39 @@ export function CompareClient({
     [players]
   );
 
-  const [teamA, setTeamA] = useState(teamOptions[0]?.id ?? "");
-  const [teamB, setTeamB] = useState(teamOptions[2]?.id ?? teamOptions[1]?.id ?? "");
-  const [playerA, setPlayerA] = useState(playerOptions[0]?.id ?? "");
-  const [playerB, setPlayerB] = useState(playerOptions[1]?.id ?? "");
+  // URL 쿼리에서 초기값 복원 — 공유 링크 (?mode=team&a=LG&b=SK 등)
+  const qpMode = searchParams?.get("mode");
+  const qpA = searchParams?.get("a") ?? undefined;
+  const qpB = searchParams?.get("b") ?? undefined;
+  const initialMode: Mode = qpMode === "player" ? "player" : "team";
+  const teamIds = new Set(teamOptions.map((t) => t.id));
+  const playerIds = new Set(playerOptions.map((p) => p.id));
+  const initialTeamA = qpA && teamIds.has(qpA) ? qpA : teamOptions[0]?.id ?? "";
+  const initialTeamB = qpB && teamIds.has(qpB) && qpB !== initialTeamA
+    ? qpB : (teamOptions[2]?.id ?? teamOptions[1]?.id ?? "");
+  const initialPlayerA = qpA && playerIds.has(qpA) ? qpA : playerOptions[0]?.id ?? "";
+  const initialPlayerB = qpB && playerIds.has(qpB) && qpB !== initialPlayerA
+    ? qpB : playerOptions[1]?.id ?? "";
+
+  const [mode, setMode] = useState<Mode>(initialMode);
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  const [teamA, setTeamA] = useState(initialTeamA);
+  const [teamB, setTeamB] = useState(initialTeamB);
+  const [playerA, setPlayerA] = useState(initialPlayerA);
+  const [playerB, setPlayerB] = useState(initialPlayerB);
+
+  // 선택 변경 시 URL 갱신 — 뒤로가기 히스토리 오염 방지 위해 replace.
+  useEffect(() => {
+    if (!mounted) return;
+    const params = new URLSearchParams();
+    params.set("mode", mode);
+    const a = mode === "team" ? teamA : playerA;
+    const b = mode === "team" ? teamB : playerB;
+    if (a) params.set("a", a);
+    if (b) params.set("b", b);
+    router.replace(`?${params.toString()}`, { scroll: false });
+  }, [mode, teamA, teamB, playerA, playerB, mounted, router]);
 
   // ─── 스탯 계산 ─────────────────────────────────────
   function playerToStats(p: RawPlayer): Stats {

@@ -31,6 +31,7 @@ import { listPlayersSeasons } from "@/lib/playersSeasonData";
 import { teamLogoSrc } from "@/lib/teamLogos";
 import { getTeamStyle, leagueStyleRange } from "@/lib/teamStyle";
 import gamesJson from "../data/season/49/games.json";
+import teamAdvancedJson from "../data/season/49/team-advanced.json";
 
 function todayKstISO(): string {
   const d = new Date();
@@ -138,6 +139,14 @@ export default function DashboardPage() {
 
   const daysToNext = nextDate ? diffDays(nowKey, nextDate) : null;
 
+  // 최신 반영 경기 — fetchedAt 캡션의 "최신 X" 노출용. 가장 최근 final 경기 (date+time 내림차순).
+  const latestFinal = [...ALL_GAMES]
+    .filter((g) => g.status === "final")
+    .sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time))[0];
+  const latestFinalLabel = latestFinal
+    ? `${latestFinal.date.slice(5).replace("-", "/")} ${latestFinal.homeShort} vs ${latestFinal.awayShort}`
+    : null;
+
   return (
     <div className="min-h-screen">
       <main className="mx-auto max-w-7xl px-3 py-4 md:px-6 md:py-5">
@@ -153,13 +162,30 @@ export default function DashboardPage() {
                 {hero.title}
               </h1>
             </div>
-            <div className="flex items-center gap-2 text-[12px] text-ink-400">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[12px] text-ink-400">
               <span className="inline-flex items-center gap-1.5">
                 <span className="h-1.5 w-1.5 rounded-full bg-ink-500" aria-hidden />
                 <span>평일 21:30 · 주말 16:30 갱신</span>
               </span>
-              <span className="stat-num text-ink-200">
-                {fmtFetchedAt((gamesJson as { fetchedAt?: string }).fetchedAt)}
+              <span
+                className="stat-num text-ink-200"
+                title="KBL 일정/박스스코어 수집 시각"
+              >
+                수집 {fmtFetchedAt((gamesJson as { fetchedAt?: string }).fetchedAt)}
+              </span>
+              {latestFinalLabel && (
+                <span
+                  className="text-ink-300"
+                  title="데이터에 반영된 가장 최근 종료 경기"
+                >
+                  · 최신 {latestFinalLabel}
+                </span>
+              )}
+              <span
+                className="stat-num text-ink-400"
+                title="팀·선수 advanced 집계가 포함한 마지막 재계산 시각"
+              >
+                · 집계 {fmtFetchedAt((teamAdvancedJson as { fetchedAt?: string }).fetchedAt)}
               </span>
             </div>
           </div>
@@ -215,7 +241,7 @@ export default function DashboardPage() {
         {/* 4) MATCHUP LAB | WHAT STOOD OUT — 2열 pair */}
         <section className="mb-3 grid grid-cols-1 gap-3 lg:grid-cols-2">
           {matchups.length > 0 ? (
-            <MatchupLab matchups={matchups} logos={logos} />
+            <MatchupLab matchups={matchups} logos={logos} seasonCode={current.code} />
           ) : (
             <MatchupPendingCard
               pendingCount={pendingCount}
