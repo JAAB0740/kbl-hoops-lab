@@ -493,7 +493,7 @@ export function TeamAnalytics({
                         <th className="py-2.5 text-right font-medium">PPG</th>
                         <th className="py-2.5 text-right font-medium">RPG</th>
                         <th className="py-2.5 text-right font-medium">APG</th>
-                        <th className="py-2.5 text-right font-medium">FG%</th>
+                        <th className="py-2.5 text-right font-medium" title="KBL filtered 집계의 fgRt — 2P 전용 성공률">2P%</th>
                         <th className="py-2.5 pr-3 text-right font-medium">3P%</th>
                       </>
                     ) : (
@@ -503,7 +503,7 @@ export function TeamAnalytics({
                         <th className="py-2.5 text-right font-medium" title="Net Rating">Net</th>
                         <th className="py-2.5 text-right font-medium" title="Effective FG%">eFG%</th>
                         <th className="py-2.5 text-right font-medium" title="True Shooting%">TS%</th>
-                        <th className="py-2.5 text-right font-medium" title="Pace (per 48m)">Pace</th>
+                        <th className="py-2.5 text-right font-medium" title="페이스 — KBL filtered 집계의 per-game 포제션 (40분 경기 기준)">Pace</th>
                         <th className="py-2.5 text-right font-medium" title="Turnover%">TOV%</th>
                         <th className="py-2.5 pr-3 text-right font-medium" title="Assist/Turnover">AST/TO</th>
                       </>

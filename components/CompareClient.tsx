@@ -28,7 +28,7 @@ interface Props {
  */
 const AXES: { key: keyof Stats; label: string; fmt: (v: number) => string }[] = [
   { key: "points",   label: "PPG", fmt: (v) => v.toFixed(1) },
-  { key: "fgPct",    label: "FG%", fmt: (v) => v.toFixed(1) + "%" },
+  { key: "fgPct",    label: "2P%", fmt: (v) => v.toFixed(1) + "%" },
   { key: "threePct", label: "3P%", fmt: (v) => v.toFixed(1) + "%" },
   { key: "ftPct",    label: "FT%", fmt: (v) => v.toFixed(1) + "%" },
   { key: "assists",  label: "APG", fmt: (v) => v.toFixed(1) },

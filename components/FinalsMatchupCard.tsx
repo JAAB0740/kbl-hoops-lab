@@ -40,7 +40,7 @@ export function FinalsMatchupCard({
     { label: "PPG", pick: (x) => x.stats.points, fmt: (v) => v.toFixed(1), higherIsBetter: true },
     { label: "RPG", pick: (x) => x.stats.rebounds, fmt: (v) => v.toFixed(1), higherIsBetter: true },
     { label: "APG", pick: (x) => x.stats.assists, fmt: (v) => v.toFixed(1), higherIsBetter: true },
-    { label: "FG%", pick: (x) => x.stats.fgPct, fmt: (v) => v.toFixed(1), higherIsBetter: true },
+    { label: "2P%", pick: (x) => x.stats.fgPct, fmt: (v) => v.toFixed(1), higherIsBetter: true },
     { label: "3P%", pick: (x) => x.stats.threePct, fmt: (v) => v.toFixed(1), higherIsBetter: true },
     { label: "TOV", pick: (x) => x.stats.turnovers, fmt: (v) => v.toFixed(1), higherIsBetter: false },
   ];

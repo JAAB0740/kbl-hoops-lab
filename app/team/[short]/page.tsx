@@ -280,13 +280,19 @@ export default function TeamDetailPage({ params }: Params) {
     const clutchFtPct = totFtAtt > 0 ? (totFtMade / totFtAtt) * 100 : 0;
     const clutchPPG = totPts / cGames;
     const regWinPct = filAll.winPct ?? (filAll.games > 0 ? filAll.wins / filAll.games : 0);
+    // 시즌 full-game 기준 true FG% — filtered 의 fgMade/fgAtt(=2P only) 에 3P 더해서 계산.
+    const seasonFgPct = (() => {
+      const m = (filAll.stats.fgMade ?? 0) + (filAll.stats.threeMade ?? 0);
+      const a = (filAll.stats.fgAtt  ?? 0) + (filAll.stats.threeAtt  ?? 0);
+      return a > 0 ? (m / a) * 100 : 0;
+    })();
     return {
       cGames, cWins, cLosses,
       clutchWinPct, dWinPct: clutchWinPct - regWinPct,
-      clutchFgPct, dFgPct: clutchFgPct - (filAll.stats.fgPct ?? 0),
+      clutchFgPct, dFgPct: clutchFgPct - seasonFgPct,
       clutch3Pct,  d3Pct:  clutch3Pct  - (filAll.stats.threePct ?? 0),
       clutchFtPct, dFtPct: clutchFtPct - (filAll.stats.ftPct ?? 0),
-      clutchPPG,   dPPG:   clutchPPG   - (filAll.stats.points ?? 0),
+      clutchPPG,
     };
   })();
 
@@ -588,13 +594,13 @@ export default function TeamDetailPage({ params }: Params) {
           </section>
         )}
 
-        {/* 클러치 — 그 팀의 ≤5점차 경기 성과 + 시즌 대비 Δ */}
+        {/* 클러치 — Win% 는 game-level ≤5점차 결과, 슈팅·득점은 KBL API 클러치 (4Q 마지막 5분·5점차 이내) */}
         {clutchBlock && (
           <section className="card mt-6 p-5">
             <div className="mb-3">
-              <h3 className="text-sm font-semibold text-ink-50">클러치 (≤5점차 경기)</h3>
+              <h3 className="text-sm font-semibold text-ink-50">클러치</h3>
               <p className="mt-0.5 text-[13px] text-ink-500">
-                4쿼터 마지막 5분이 아닌 game-level · {clutchBlock.cGames}경기 · 괄호 Δ = 클러치 − 시즌
+                승·패는 최종 마진 ≤5점 경기 ({clutchBlock.cGames}경기) · 슈팅·득점은 KBL 공식 클러치 통계(4Q 마지막 5분·5점차 이내)
               </p>
             </div>
             <div className="mb-3 flex flex-wrap items-baseline gap-3 text-[14px]">
@@ -603,15 +609,15 @@ export default function TeamDetailPage({ params }: Params) {
                 <span className="mx-2 text-ink-600">·</span>
                 <span className="font-semibold" style={{ color }}>승률 {(clutchBlock.clutchWinPct * 100).toFixed(1)}%</span>
                 <span className={`ml-1 ${clutchBlock.dWinPct >= 0 ? "text-hoop-400" : "text-buzzer-400"}`}>
-                  ({clutchBlock.dWinPct >= 0 ? "+" : ""}{(clutchBlock.dWinPct * 100).toFixed(1)}%p)
+                  ({clutchBlock.dWinPct >= 0 ? "+" : ""}{(clutchBlock.dWinPct * 100).toFixed(1)}%p vs 시즌)
                 </span>
               </span>
             </div>
             <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
-              <ClutchTile label="FG%"  value={`${clutchBlock.clutchFgPct.toFixed(1)}%`} delta={clutchBlock.dFgPct} suffix="%p" />
-              <ClutchTile label="3P%"  value={`${clutchBlock.clutch3Pct.toFixed(1)}%`}  delta={clutchBlock.d3Pct}  suffix="%p" />
-              <ClutchTile label="FT%"  value={`${clutchBlock.clutchFtPct.toFixed(1)}%`} delta={clutchBlock.dFtPct} suffix="%p" />
-              <ClutchTile label="PPG"  value={clutchBlock.clutchPPG.toFixed(1)}        delta={clutchBlock.dPPG}   suffix=""  caption="게임당 득점은 클러치 시간 짧아 시즌보다 작음" />
+              <ClutchTile label="FG%"  value={`${clutchBlock.clutchFgPct.toFixed(1)}%`} delta={clutchBlock.dFgPct} suffix="%p" caption="4Q 마지막 5분 FG%" />
+              <ClutchTile label="3P%"  value={`${clutchBlock.clutch3Pct.toFixed(1)}%`}  delta={clutchBlock.d3Pct}  suffix="%p" caption="4Q 마지막 5분 3P%" />
+              <ClutchTile label="FT%"  value={`${clutchBlock.clutchFtPct.toFixed(1)}%`} delta={clutchBlock.dFtPct} suffix="%p" caption="4Q 마지막 5분 FT%" />
+              <ClutchTile label="득점"  value={clutchBlock.clutchPPG.toFixed(1)}        suffix=""   caption="4Q 마지막 5분 평균 득점 (시즌 PPG 와 스코프 달라 Δ 생략)" />
             </div>
           </section>
         )}
@@ -916,16 +922,18 @@ function FactorTile({
 
 function ClutchTile({
   label, value, delta, suffix, caption,
-}: { label: string; value: string; delta: number; suffix: string; caption?: string }) {
-  const tone = delta > 0 ? "text-hoop-400" : delta < 0 ? "text-buzzer-400" : "text-ink-400";
+}: { label: string; value: string; delta?: number; suffix: string; caption?: string }) {
+  const tone = delta != null && delta > 0 ? "text-hoop-400" : delta != null && delta < 0 ? "text-buzzer-400" : "text-ink-400";
   return (
     <div className="rounded-md border border-court-700/60 bg-court-800/40 p-3">
       <div className="text-[12px] uppercase tracking-wider text-ink-500">{label}</div>
       <div className="mt-1 flex items-baseline gap-2">
         <span className="stat-num text-xl font-bold text-ink-50">{value}</span>
-        <span className={`stat-num text-[13px] font-semibold ${tone}`}>
-          {delta >= 0 ? "+" : ""}{delta.toFixed(1)}{suffix}
-        </span>
+        {delta != null && (
+          <span className={`stat-num text-[13px] font-semibold ${tone}`}>
+            {delta >= 0 ? "+" : ""}{delta.toFixed(1)}{suffix}
+          </span>
+        )}
       </div>
       {caption && <div className="mt-0.5 text-[11px] text-ink-500">{caption}</div>}
     </div>

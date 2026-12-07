@@ -1433,7 +1433,7 @@ const ADV_ROW_DEFS: {
   { key: "orebPct",  label: "ORB%",  hint: "공격 리바 비율", fmt: (v) => v.toFixed(1) + "%" },
   { key: "drebPct",  label: "DRB%",  hint: "수비 리바 비율", fmt: (v) => v.toFixed(1) + "%" },
   { key: "rebPct",   label: "TRB%",  hint: "총 리바 비율", fmt: (v) => v.toFixed(1) + "%" },
-  { key: "pace",     label: "Pace",  hint: "페이스 (포제션/48분)", fmt: (v) => v.toFixed(1) },
+  { key: "pace",     label: "Pace",  hint: "페이스 (포제션/경기 · KBL 40분 기준)", fmt: (v) => v.toFixed(1) },
   { key: "pie",      label: "PIE",   hint: "Player Impact Estimate", fmt: (v) => v.toFixed(1) + "%" },
 ];
 

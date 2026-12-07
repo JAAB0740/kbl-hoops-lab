@@ -41,7 +41,7 @@ const METRICS: Metric[] = [
   },
   {
     key: "fgPct",
-    label: "FG%",
+    label: "2P%",
     desc: "라운드별 야투 성공률",
     pick: (t) => t.stats.fgPct,
     fmt: (v) => `${v.toFixed(1)}%`,

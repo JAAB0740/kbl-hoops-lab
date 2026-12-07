@@ -89,7 +89,7 @@ export function GamePreviewPoints({
             </div>
             <div className="space-y-2.5">
               <StyleRow
-                label="페이스" hint="poss/48"
+                label="페이스" hint="poss/경기"
                 home={homeStyle.pace} away={awayStyle.pace}
                 range={leagueRange.pace}
                 homeColor={homeColor} awayColor={awayColor}

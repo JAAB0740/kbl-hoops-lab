@@ -118,7 +118,7 @@ export function FilterableStandings({ filters }: Props) {
               <th className="py-2.5 text-right font-medium">PPG</th>
               <th className="py-2.5 text-right font-medium">RPG</th>
               <th className="py-2.5 text-right font-medium">APG</th>
-              <th className="py-2.5 text-right font-medium">FG%</th>
+              <th className="py-2.5 text-right font-medium" title="KBL filtered 집계의 fgRt — 2P 전용 성공률">2P%</th>
             </tr>
           </thead>
           <tbody>
