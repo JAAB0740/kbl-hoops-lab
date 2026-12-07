@@ -9,7 +9,7 @@ import {
   type BoxRecords,
   type PlayerGameLogEntry,
 } from "@/lib/boxscores";
-import { fmtDate, gameToId } from "@/lib/gamesUtil";
+import { fmtDate, gameHref } from "@/lib/gamesUtil";
 
 type Mode = "basic" | "advanced" | "hustle";
 
@@ -133,9 +133,11 @@ type SortKey =
 export function PlayerGameLog({
   log,
   playerName,
+  seasonCode,
 }: {
   log: PlayerGameLogEntry[];
   playerName: string;
+  seasonCode: string;
 }) {
   const [mode, setMode] = useState<Mode>("basic");
   const [tagFilter, setTagFilter] = useState<string>("all");
@@ -399,19 +401,13 @@ export function PlayerGameLog({
                 >
                   <td className="py-1.5 px-2 text-ink-400 whitespace-nowrap">
                     <Link
-                      href={`/games/${gameToId({
+                      href={gameHref(seasonCode, {
                         gmkey: entry.gmkey,
                         date: entry.date,
                         time: entry.time,
-                        tag: entry.tag,
-                        homeTeam: "",
                         homeShort: entry.isHome ? "" : entry.opponent,
-                        awayTeam: "",
                         awayShort: entry.isHome ? entry.opponent : "",
-                        homeScore: null,
-                        awayScore: null,
-                        status: "final",
-                      })}`}
+                      })}
                       className="hover:text-ink-100"
                     >
                       {fmtDate(entry.date)}

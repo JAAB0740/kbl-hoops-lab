@@ -125,7 +125,7 @@ export default function PlayerSeasonProfilePage({ params }: Props) {
           gameLogNode={
             gameLog.length > 0 ? (
               <section className="md:mt-2">
-                <PlayerGameLog log={gameLog} playerName={profile.kname} />
+                <PlayerGameLog log={gameLog} playerName={profile.kname} seasonCode={params.code} />
               </section>
             ) : null
           }

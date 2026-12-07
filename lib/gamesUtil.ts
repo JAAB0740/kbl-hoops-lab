@@ -43,11 +43,27 @@ export function isAllKblGame(g: RawGame): boolean {
 /**
  * URL-safe game id 생성 — 같은 날 같은 팀끼리 두 번 이상 만나는 케이스를 위해 time 도 포함.
  * 형태: "YYYYMMDD-HHMM-HOMESHORT-AWAYSHORT"
+ * 주의: homeShort/awayShort 중 하나라도 비면 404 유발(그 포맷을 findGameById 가 못 맞춤).
+ *       그런 호출처는 gameHref() 로 gmkey 기반 링크를 쓸 것.
  */
 export function gameToId(g: RawGame): string {
   const d = g.date.replace(/-/g, "");
   const t = (g.time || "0000").replace(":", "");
   return `${d}-${t}-${encodeURIComponent(g.homeShort)}-${encodeURIComponent(g.awayShort)}`;
+}
+
+/**
+ * 경기 상세 canonical URL — seasonCode 포함, gmkey 있으면 gmkey 우선, 없으면 gameToId 형식 fallback.
+ * findGameById 가 양쪽 형식 모두 해석함. 아카이브 시즌·현재 시즌 공통.
+ */
+export function gameHref(
+  seasonCode: string | number,
+  g: Pick<RawGame, "gmkey" | "date" | "time" | "homeShort" | "awayShort">,
+): string {
+  const id = g.gmkey
+    ? encodeURIComponent(g.gmkey)
+    : gameToId(g as RawGame);
+  return `/games/season/${seasonCode}/${id}`;
 }
 
 export function findGameById(
