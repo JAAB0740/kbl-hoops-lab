@@ -39,10 +39,10 @@ const FIL_BY_KEY = (teamFilteredJson as { filters?: Filters }).filters ?? {};
 const FIL: FilteredRow[] = FIL_BY_KEY.all ?? [];
 
 export interface TeamStyle {
-  pace: number;         // poss / 48min (team-advanced 가 48 기준)
+  pace: number;         // KBL `pace` 원본 — per-game poss. 레이블은 "poss/game" 로 해석.
   offRtg: number;
   defRtg: number;
-  threeRate: number;    // 3PA / FGA * 100
+  threeRate: number;    // 3PA / (2PA + 3PA) * 100 — team-filtered 의 `fgAtt` 는 2점만 집계된 필드라 3PA 를 더해야 총 FGA.
   orebPct: number;
 }
 
@@ -50,8 +50,9 @@ export function getTeamStyle(shortName: string): TeamStyle | null {
   const a = ADV.find((r) => r.shortName === shortName);
   const f = FIL.find((r) => r.shortName === shortName);
   if (!a && !f) return null;
-  const threeRate =
-    f && f.stats.fgAtt > 0 ? (f.stats.threeAtt / f.stats.fgAtt) * 100 : 0;
+  // KBL filtered 의 fgAtt 는 2P 시도만 (= box `fgA`), 3P 시도는 threeAtt 로 분리. 총 FGA = fgAtt + threeAtt.
+  const totalFga = f ? f.stats.fgAtt + f.stats.threeAtt : 0;
+  const threeRate = totalFga > 0 && f ? (f.stats.threeAtt / totalFga) * 100 : 0;
   return {
     pace: a?.advanced.pace ?? 0,
     offRtg: a?.advanced.offRtg ?? 0,
