@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-08T07:03:54.637Z",
+  "fetchedAt": "2026-12-08T23:42:45.204Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1314,9 +1314,9 @@
       "homeShort": "정관장",
       "awayTeam": "울산 현대모비스 피버스",
       "awayShort": "현대모비스",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 86,
+      "awayScore": 70,
+      "status": "final",
       "stadium": "안양 정관장 아레나"
     },
     {
