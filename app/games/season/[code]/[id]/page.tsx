@@ -17,6 +17,7 @@ import { getBoxScoreForSeason, getSeasonGames } from "@/lib/boxscoresSeasonal";
 import { getMatchDetailForSeason } from "@/lib/matchDetailsSeasonal";
 import { getCurrentSeason } from "@/lib/kblSeason";
 import { listGamesSeasons } from "@/lib/gamesSeasonData";
+import { GameAnalysisSections } from "@/components/GameAnalysisSections";
 
 /** "서울 SK 나이츠" → "서울 SK" (3단어 이상일 때만 별명 제거) */
 function stripNickname(full: string): string {
@@ -320,56 +321,68 @@ export default function GameSeasonDetailPage({ params }: Props) {
           </section>
         )}
 
-        {/* 박스스코어 */}
-        {boxScore && (
-          <section className="card mb-6 p-5">
-            <h3 className="mb-3 text-sm font-semibold text-ink-50">박스스코어</h3>
-            <BoxScoreTable
-              box={boxScore}
-              homeShort={game.homeShort}
-              awayShort={game.awayShort}
-              homeFull={stripNickname(game.homeTeam)}
-              awayFull={stripNickname(game.awayTeam)}
-              playerLinkBase={playerLinkBase}
-            />
-          </section>
-        )}
+        {/* 분석 섹션 — 현재 시즌은 공유 컴포넌트(What Stood Out, 점수 비교, H2H 리치,
+            맞대결 리스트, 박스스코어, 주요 선수)로 레거시 /games/[id] 와 동일 UI.
+            과거 시즌은 글로벌 standout/narrative 데이터가 현재 시즌에만 묶여 있어
+            간소 블록 + 박스스코어로 fallback. */}
+        {isCurrent ? (
+          <GameAnalysisSections
+            game={game}
+            playerLinkBase={playerLinkBase}
+            gameLinkBase={`/games/season/${params.code}`}
+          />
+        ) : (
+          <>
+            {boxScore && (
+              <section className="card mb-6 p-5">
+                <h3 className="mb-3 text-sm font-semibold text-ink-50">박스스코어</h3>
+                <BoxScoreTable
+                  box={boxScore}
+                  homeShort={game.homeShort}
+                  awayShort={game.awayShort}
+                  homeFull={stripNickname(game.homeTeam)}
+                  awayFull={stripNickname(game.awayTeam)}
+                  playerLinkBase={playerLinkBase}
+                />
+              </section>
+            )}
 
-        {/* 상대 전적 + 최근 폼 */}
-        {(h2h.games.length > 0 || homeForm.length > 0 || awayForm.length > 0) && (
-          <section className="card mb-6 p-5">
-            <h3 className="mb-3 text-sm font-semibold text-ink-50">
-              경기 시점 이전 컨텍스트
-            </h3>
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              <div>
-                <div className="text-[12px] uppercase tracking-wider text-ink-500">
-                  최근 5경기 폼
+            {(h2h.games.length > 0 || homeForm.length > 0 || awayForm.length > 0) && (
+              <section className="card mb-6 p-5">
+                <h3 className="mb-3 text-sm font-semibold text-ink-50">
+                  경기 시점 이전 컨텍스트
+                </h3>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+                  <div>
+                    <div className="text-[12px] uppercase tracking-wider text-ink-500">
+                      최근 5경기 폼
+                    </div>
+                    <div className="mt-2 flex items-center gap-3 text-[14px]">
+                      <span className="font-medium text-ink-100">{game.homeShort}</span>
+                      <FormDots form={homeForm} />
+                      <span className="mx-2 text-ink-600">·</span>
+                      <span className="font-medium text-ink-100">{game.awayShort}</span>
+                      <FormDots form={awayForm} />
+                    </div>
+                  </div>
+                  <div>
+                    <div className="text-[12px] uppercase tracking-wider text-ink-500">
+                      시즌 H2H ({seasonLbl})
+                    </div>
+                    <div className="mt-2 stat-num text-[15px] text-ink-300">
+                      <span style={{ color: homeColor }}>{game.homeShort}</span>{" "}
+                      <span className="font-semibold">{h2h.aWins}</span> -{" "}
+                      <span className="font-semibold">{h2h.bWins}</span>{" "}
+                      <span style={{ color: awayColor }}>{game.awayShort}</span>
+                      <span className="ml-2 text-[13px] text-ink-500">
+                        · {h2h.games.length}경기
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div className="mt-2 flex items-center gap-3 text-[14px]">
-                  <span className="font-medium text-ink-100">{game.homeShort}</span>
-                  <FormDots form={homeForm} />
-                  <span className="mx-2 text-ink-600">·</span>
-                  <span className="font-medium text-ink-100">{game.awayShort}</span>
-                  <FormDots form={awayForm} />
-                </div>
-              </div>
-              <div>
-                <div className="text-[12px] uppercase tracking-wider text-ink-500">
-                  시즌 H2H ({seasonLbl})
-                </div>
-                <div className="mt-2 stat-num text-[15px] text-ink-300">
-                  <span style={{ color: homeColor }}>{game.homeShort}</span>{" "}
-                  <span className="font-semibold">{h2h.aWins}</span> -{" "}
-                  <span className="font-semibold">{h2h.bWins}</span>{" "}
-                  <span style={{ color: awayColor }}>{game.awayShort}</span>
-                  <span className="ml-2 text-[13px] text-ink-500">
-                    · {h2h.games.length}경기
-                  </span>
-                </div>
-              </div>
-            </div>
-          </section>
+              </section>
+            )}
+          </>
         )}
 
         <footer className="mt-6 md:mt-8 border-t border-court-700/60 pt-4 md:pt-6 text-center text-[12px] md:text-[14px] text-ink-500">

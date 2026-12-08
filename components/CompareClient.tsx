@@ -272,12 +272,14 @@ export function CompareClient({
           color={COLOR_A}
           stats={aStats}
           mode={mode}
+          teamAggSource={mode === "team" ? (hasRealTeamStats ? "official" : "starters") : null}
         />
         <StatSummaryCard
           label={bLabel}
           color={COLOR_B}
           stats={bStats}
           mode={mode}
+          teamAggSource={mode === "team" ? (hasRealTeamStats ? "official" : "starters") : null}
         />
       </div>
 
@@ -344,11 +346,13 @@ function StatSummaryCard({
   color,
   stats,
   mode,
+  teamAggSource,
 }: {
   label: string;
   color: string;
   stats: Stats | null;
   mode: Mode;
+  teamAggSource: "official" | "starters" | null;
 }) {
   if (!stats) return <div className="card p-4" />;
   return (
@@ -370,9 +374,14 @@ function StatSummaryCard({
           </div>
         ))}
       </div>
-      {mode === "team" && (
+      {mode === "team" && teamAggSource === "official" && (
         <div className="mt-3 text-[13px] text-ink-500">
-          주전 5인 합산 · FG%는 평균
+          팀 공식 평균 · PPG/APG/RPG 경기당, FG%·3P%·FT% 성공/시도
+        </div>
+      )}
+      {mode === "team" && teamAggSource === "starters" && (
+        <div className="mt-3 text-[13px] text-ink-500">
+          팀 평균 없음 — 주전 5인 합산 · FG%·3P%·FT%는 5인 평균
         </div>
       )}
     </div>
