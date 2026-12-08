@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import { CompareClient } from "@/components/CompareClient";
 import { getCurrentSeason } from "@/lib/kblSeason";
@@ -62,13 +63,15 @@ export default function CompareSeasonPage({ params }: Params) {
         </section>
 
         {data.hasData ? (
-          <CompareClient
-            standings={data.standings}
-            players={data.players}
-            teamStatsOverride={data.teamStats}
-            hasRealTeamStatsOverride={data.hasRealTeamStats}
-            seasonLabelText={seasonLbl}
-          />
+          <Suspense fallback={<section className="card p-8 text-center text-sm text-ink-400">비교 로딩 중…</section>}>
+            <CompareClient
+              standings={data.standings}
+              players={data.players}
+              teamStatsOverride={data.teamStats}
+              hasRealTeamStatsOverride={data.hasRealTeamStats}
+              seasonLabelText={seasonLbl}
+            />
+          </Suspense>
         ) : (
           <section className="card p-8 text-center">
             <p className="text-sm text-ink-300">
