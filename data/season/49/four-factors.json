@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-10T05:02:34.840Z",
+  "fetchedAt": "2026-12-10T09:28:48.516Z",
   "source": "api-stats.kbl.or.kr/api/records/team/general/four-factors",
   "teams": {
     "regular": [
@@ -47,27 +47,6 @@
       },
       {
         "rank": 3,
-        "code": "16",
-        "name": "원주 DB",
-        "shortName": "DB",
-        "games": 18,
-        "wins": 9,
-        "losses": 9,
-        "own": {
-          "efgPct": 52.478017585931,
-          "ftaRt": 26.53876898481215,
-          "tovPct": 11.581692066224495,
-          "orebPct": 25.158227848101
-        },
-        "opp": {
-          "efgPct": 52.099236641221,
-          "ftaRt": 22.137404580152673,
-          "tovPct": 11.476644383923414,
-          "orebPct": 30.854430379746834
-        }
-      },
-      {
-        "rank": 4,
         "code": "06",
         "name": "수원 KT",
         "shortName": "KT",
@@ -88,7 +67,7 @@
         }
       },
       {
-        "rank": 5,
+        "rank": 4,
         "code": "50",
         "name": "창원 LG",
         "shortName": "LG",
@@ -109,7 +88,7 @@
         }
       },
       {
-        "rank": 6,
+        "rank": 5,
         "code": "70",
         "name": "안양 정관장",
         "shortName": "정관장",
@@ -130,7 +109,7 @@
         }
       },
       {
-        "rank": 7,
+        "rank": 6,
         "code": "35",
         "name": "서울 삼성",
         "shortName": "삼성",
@@ -151,28 +130,28 @@
         }
       },
       {
-        "rank": 8,
-        "code": "64",
-        "name": "대구 한국가스공사",
-        "shortName": "가스공사",
-        "games": 17,
-        "wins": 8,
+        "rank": 7,
+        "code": "16",
+        "name": "원주 DB",
+        "shortName": "DB",
+        "games": 19,
+        "wins": 9,
         "losses": 9,
         "own": {
-          "efgPct": 51.519097222222,
-          "ftaRt": 21.875,
-          "tovPct": 12.292691057588131,
-          "orebPct": 30.292598967297
+          "efgPct": 52.478017585931,
+          "ftaRt": 26.53876898481215,
+          "tovPct": 11.581692066224495,
+          "orebPct": 25.158227848101
         },
         "opp": {
-          "efgPct": 52.876712328767,
-          "ftaRt": 27.579908675799086,
-          "tovPct": 13.31789641162599,
-          "orebPct": 24.268502581755595
+          "efgPct": 52.099236641221,
+          "ftaRt": 22.137404580152673,
+          "tovPct": 11.476644383923414,
+          "orebPct": 30.854430379746834
         }
       },
       {
-        "rank": 9,
+        "rank": 8,
         "code": "10",
         "name": "울산 현대모비스",
         "shortName": "현대모비스",
@@ -193,7 +172,7 @@
         }
       },
       {
-        "rank": 9,
+        "rank": 8,
         "code": "55",
         "name": "서울 SK",
         "shortName": "SK",
@@ -214,11 +193,32 @@
         }
       },
       {
+        "rank": 10,
+        "code": "64",
+        "name": "대구 한국가스공사",
+        "shortName": "가스공사",
+        "games": 18,
+        "wins": 8,
+        "losses": 9,
+        "own": {
+          "efgPct": 51.519097222222,
+          "ftaRt": 21.875,
+          "tovPct": 12.292691057588131,
+          "orebPct": 30.292598967297
+        },
+        "opp": {
+          "efgPct": 52.876712328767,
+          "ftaRt": 27.579908675799086,
+          "tovPct": 13.31789641162599,
+          "orebPct": 24.268502581755595
+        }
+      },
+      {
         "rank": 1,
         "code": "00",
         "name": "평균",
         "shortName": "Average",
-        "games": 180,
+        "games": 182,
         "wins": 90,
         "losses": 90,
         "own": {
