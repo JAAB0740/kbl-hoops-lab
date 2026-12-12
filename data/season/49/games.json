@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-11T10:51:56.806Z",
+  "fetchedAt": "2026-12-12T06:02:10.230Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1370,9 +1370,9 @@
       "homeShort": "SK",
       "awayTeam": "부산 KCC 이지스",
       "awayShort": "KCC",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 87,
+      "awayScore": 81,
+      "status": "final",
       "stadium": "잠실학생체육관"
     },
     {
