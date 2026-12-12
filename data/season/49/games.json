@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T06:34:40.604Z",
+  "fetchedAt": "2026-12-12T07:02:14.027Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1384,9 +1384,9 @@
       "homeShort": "LG",
       "awayTeam": "울산 현대모비스 피버스",
       "awayShort": "현대모비스",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 94,
+      "awayScore": 81,
+      "status": "final",
       "stadium": "창원체육관"
     },
     {
