@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T07:05:28.993Z",
+  "fetchedAt": "2026-12-12T11:00:54.558Z",
   "source": "api-stats.kbl.or.kr/api/records/player/clutch/traditional",
   "players": {
     "regular": [
@@ -117,6 +117,34 @@
       },
       {
         "rank": 5,
+        "playerNo": "291488",
+        "kname": "이정현",
+        "ename": "LEE JUNG HYUN",
+        "teamCode": "66",
+        "teamName1": "고양 소노",
+        "teamName4": "소노",
+        "games": 10,
+        "wins": 3,
+        "losses": 7,
+        "minutes": 5.963333333333334,
+        "points": 3.6,
+        "fgMade": 0.4,
+        "fgAtt": 0.5,
+        "fgPct": 80,
+        "threeMade": 0.8,
+        "threeAtt": 1.5,
+        "threePct": 53.333333333333336,
+        "ftMade": 0.4,
+        "ftAtt": 0.4,
+        "ftPct": 100,
+        "rebounds": 0.5,
+        "assists": 0.5,
+        "steals": 0,
+        "blocks": 0,
+        "turnovers": 0.1
+      },
+      {
+        "rank": 6,
         "playerNo": "291005",
         "kname": "최승욱",
         "ename": "CHOI SEUNG WOOK",
@@ -144,34 +172,6 @@
         "turnovers": 0.25
       },
       {
-        "rank": 6,
-        "playerNo": "291488",
-        "kname": "이정현",
-        "ename": "LEE JUNG HYUN",
-        "teamCode": "66",
-        "teamName1": "고양 소노",
-        "teamName4": "소노",
-        "games": 10,
-        "wins": 3,
-        "losses": 6,
-        "minutes": 5.721666666666667,
-        "points": 3.3,
-        "fgMade": 0.4,
-        "fgAtt": 0.5,
-        "fgPct": 80,
-        "threeMade": 0.7,
-        "threeAtt": 1.3,
-        "threePct": 53.84615384615385,
-        "ftMade": 0.4,
-        "ftAtt": 0.4,
-        "ftPct": 100,
-        "rebounds": 0.5,
-        "assists": 0.5,
-        "steals": 0,
-        "blocks": 0,
-        "turnovers": 0.1
-      },
-      {
         "rank": 7,
         "playerNo": "291500",
         "kname": "자니 오브라이언트",
@@ -181,8 +181,8 @@
         "teamName4": "소노",
         "games": 9,
         "wins": 4,
-        "losses": 4,
-        "minutes": 4.761111111111111,
+        "losses": 5,
+        "minutes": 5.029629629629629,
         "points": 3.2222222222222223,
         "fgMade": 0.4444444444444444,
         "fgAtt": 0.6666666666666666,
@@ -545,8 +545,8 @@
         "teamName4": "소노",
         "games": 11,
         "wins": 4,
-        "losses": 6,
-        "minutes": 5.6893939393939394,
+        "losses": 7,
+        "minutes": 5.909090909090909,
         "points": 2.090909090909091,
         "fgMade": 0.18181818181818182,
         "fgAtt": 0.45454545454545453,
@@ -557,7 +557,7 @@
         "ftMade": 0.09090909090909091,
         "ftAtt": 0.36363636363636365,
         "ftPct": 25,
-        "rebounds": 0.45454545454545453,
+        "rebounds": 0.5454545454545454,
         "assists": 0.18181818181818182,
         "steals": 0.18181818181818182,
         "blocks": 0,
@@ -1049,8 +1049,8 @@
         "teamName4": "소노",
         "games": 3,
         "wins": 1,
-        "losses": 1,
-        "minutes": 5.172222222222222,
+        "losses": 2,
+        "minutes": 5.733333333333333,
         "points": 1.3333333333333333,
         "fgMade": 0.6666666666666666,
         "fgAtt": 0.6666666666666666,
@@ -1188,9 +1188,9 @@
         "teamName1": "안양 정관장",
         "teamName4": "정관장",
         "games": 10,
-        "wins": 6,
+        "wins": 7,
         "losses": 3,
-        "minutes": 4.3966666666666665,
+        "minutes": 4.625,
         "points": 1.1,
         "fgMade": 0.3,
         "fgAtt": 0.5,
@@ -1201,7 +1201,7 @@
         "ftMade": 0.2,
         "ftAtt": 0.5,
         "ftPct": 40,
-        "rebounds": 0.4,
+        "rebounds": 0.5,
         "assists": 0.3,
         "steals": 0.2,
         "blocks": 0,
@@ -1629,6 +1629,34 @@
       },
       {
         "rank": 59,
+        "playerNo": "291857",
+        "kname": "문유현",
+        "ename": "MOON YU HYEON",
+        "teamCode": "70",
+        "teamName1": "안양 정관장",
+        "teamName4": "정관장",
+        "games": 11,
+        "wins": 7,
+        "losses": 4,
+        "minutes": 2.9515151515151516,
+        "points": 0.7272727272727273,
+        "fgMade": 0.09090909090909091,
+        "fgAtt": 0.36363636363636365,
+        "fgPct": 25,
+        "threeMade": 0,
+        "threeAtt": 0.09090909090909091,
+        "threePct": 0,
+        "ftMade": 0.5454545454545454,
+        "ftAtt": 0.7272727272727273,
+        "ftPct": 75,
+        "rebounds": 0.2727272727272727,
+        "assists": 0.18181818181818182,
+        "steals": 0.09090909090909091,
+        "blocks": 0,
+        "turnovers": 0
+      },
+      {
+        "rank": 60,
         "playerNo": "291275",
         "kname": "김경원",
         "ename": "KIM KYUNG WON",
@@ -1656,7 +1684,7 @@
         "turnovers": 0
       },
       {
-        "rank": 59,
+        "rank": 60,
         "playerNo": "290524",
         "kname": "라건아",
         "ename": "Ra Guna",
@@ -1684,7 +1712,7 @@
         "turnovers": 0
       },
       {
-        "rank": 59,
+        "rank": 60,
         "playerNo": "291862",
         "kname": "양우혁",
         "ename": "YANG WOO HYUCK",
@@ -1712,35 +1740,35 @@
         "turnovers": 0.3333333333333333
       },
       {
-        "rank": 62,
-        "playerNo": "291857",
-        "kname": "문유현",
-        "ename": "MOON YU HYEON",
-        "teamCode": "70",
-        "teamName1": "안양 정관장",
-        "teamName4": "정관장",
-        "games": 11,
-        "wins": 6,
-        "losses": 4,
-        "minutes": 2.731818181818182,
-        "points": 0.6363636363636364,
-        "fgMade": 0.09090909090909091,
-        "fgAtt": 0.36363636363636365,
-        "fgPct": 25,
+        "rank": 60,
+        "playerNo": "290785",
+        "kname": "최승욱",
+        "ename": "CHOI SEUNG WOOK",
+        "teamCode": "66",
+        "teamName1": "고양 소노",
+        "teamName4": "소노",
+        "games": 3,
+        "wins": 1,
+        "losses": 2,
+        "minutes": 2.8666666666666667,
+        "points": 0.6666666666666666,
+        "fgMade": 0.3333333333333333,
+        "fgAtt": 0.6666666666666666,
+        "fgPct": 50,
         "threeMade": 0,
-        "threeAtt": 0.09090909090909091,
+        "threeAtt": 0,
         "threePct": 0,
-        "ftMade": 0.45454545454545453,
-        "ftAtt": 0.5454545454545454,
-        "ftPct": 83.33333333333334,
-        "rebounds": 0.2727272727272727,
-        "assists": 0.18181818181818182,
-        "steals": 0.09090909090909091,
+        "ftMade": 0,
+        "ftAtt": 0,
+        "ftPct": 0,
+        "rebounds": 0,
+        "assists": 0,
+        "steals": 0,
         "blocks": 0,
         "turnovers": 0
       },
       {
-        "rank": 62,
+        "rank": 64,
         "playerNo": "291008",
         "kname": "박지훈",
         "ename": "PARK JIHOON",
@@ -1768,7 +1796,7 @@
         "turnovers": 0.18181818181818182
       },
       {
-        "rank": 64,
+        "rank": 65,
         "playerNo": "291512",
         "kname": "저스틴 구탕",
         "ename": "Justin Gutang",
@@ -1796,7 +1824,7 @@
         "turnovers": 0.125
       },
       {
-        "rank": 65,
+        "rank": 66,
         "playerNo": "291863",
         "kname": "김민규",
         "ename": "KIM MIN GYU",
@@ -1824,7 +1852,7 @@
         "turnovers": 0
       },
       {
-        "rank": 65,
+        "rank": 66,
         "playerNo": "290440",
         "kname": "이관희",
         "ename": "LEE GWAN HEE",
@@ -1852,7 +1880,7 @@
         "turnovers": 0
       },
       {
-        "rank": 65,
+        "rank": 66,
         "playerNo": "290901",
         "kname": "정성우",
         "ename": "JEONG SEONG WOO",
@@ -1880,7 +1908,7 @@
         "turnovers": 0
       },
       {
-        "rank": 65,
+        "rank": 66,
         "playerNo": "290454",
         "kname": "정창영",
         "ename": "JUNG CHANG YOUNG",
@@ -1906,34 +1934,6 @@
         "steals": 0,
         "blocks": 0.2,
         "turnovers": 0.2
-      },
-      {
-        "rank": 69,
-        "playerNo": "291746",
-        "kname": "박정웅",
-        "ename": "Park Jung Woong",
-        "teamCode": "70",
-        "teamName1": "안양 정관장",
-        "teamName4": "정관장",
-        "games": 9,
-        "wins": 6,
-        "losses": 3,
-        "minutes": 2.9592592592592593,
-        "points": 0.5555555555555556,
-        "fgMade": 0.2222222222222222,
-        "fgAtt": 0.2222222222222222,
-        "fgPct": 100,
-        "threeMade": 0,
-        "threeAtt": 0.1111111111111111,
-        "threePct": 0,
-        "ftMade": 0.1111111111111111,
-        "ftAtt": 0.2222222222222222,
-        "ftPct": 50,
-        "rebounds": 0.3333333333333333,
-        "assists": 0.1111111111111111,
-        "steals": 0.2222222222222222,
-        "blocks": 0,
-        "turnovers": 0.1111111111111111
       },
       {
         "rank": 70,
@@ -1965,6 +1965,34 @@
       },
       {
         "rank": 71,
+        "playerNo": "291746",
+        "kname": "박정웅",
+        "ename": "Park Jung Woong",
+        "teamCode": "70",
+        "teamName1": "안양 정관장",
+        "teamName4": "정관장",
+        "games": 10,
+        "wins": 7,
+        "losses": 3,
+        "minutes": 2.9050000000000002,
+        "points": 0.5,
+        "fgMade": 0.2,
+        "fgAtt": 0.2,
+        "fgPct": 100,
+        "threeMade": 0,
+        "threeAtt": 0.1,
+        "threePct": 0,
+        "ftMade": 0.1,
+        "ftAtt": 0.2,
+        "ftPct": 50,
+        "rebounds": 0.4,
+        "assists": 0.1,
+        "steals": 0.2,
+        "blocks": 0.1,
+        "turnovers": 0.1
+      },
+      {
+        "rank": 71,
         "playerNo": "290765",
         "kname": "이재도",
         "ename": "LEE JAE DO",
@@ -1992,7 +2020,7 @@
         "turnovers": 0
       },
       {
-        "rank": 72,
+        "rank": 73,
         "playerNo": "291436",
         "kname": "라숀 토마스",
         "ename": "Rashawn Thomas",
@@ -2000,9 +2028,9 @@
         "teamName1": "안양 정관장",
         "teamName4": "정관장",
         "games": 9,
-        "wins": 6,
+        "wins": 7,
         "losses": 2,
-        "minutes": 3.398148148148148,
+        "minutes": 3.6666666666666665,
         "points": 0.4444444444444444,
         "fgMade": 0.1111111111111111,
         "fgAtt": 0.4444444444444444,
@@ -2020,7 +2048,7 @@
         "turnovers": 0.2222222222222222
       },
       {
-        "rank": 73,
+        "rank": 74,
         "playerNo": "291372",
         "kname": "한승희",
         "ename": "HAN SEUNG HEE ",
@@ -2028,9 +2056,9 @@
         "teamName1": "안양 정관장",
         "teamName4": "정관장",
         "games": 14,
-        "wins": 9,
+        "wins": 10,
         "losses": 4,
-        "minutes": 4.123809523809523,
+        "minutes": 4.296428571428572,
         "points": 0.42857142857142855,
         "fgMade": 0.07142857142857142,
         "fgAtt": 0.07142857142857142,
@@ -2048,7 +2076,7 @@
         "turnovers": 0
       },
       {
-        "rank": 74,
+        "rank": 75,
         "playerNo": "291842",
         "kname": "강성욱",
         "ename": "KANG SUNG WOOK",
@@ -2076,7 +2104,7 @@
         "turnovers": 0.2
       },
       {
-        "rank": 74,
+        "rank": 75,
         "playerNo": "291490",
         "kname": "김동현",
         "ename": "KIM DONG HYUN",
@@ -2104,7 +2132,7 @@
         "turnovers": 0.1
       },
       {
-        "rank": 74,
+        "rank": 75,
         "playerNo": "290763",
         "kname": "전성현",
         "ename": "JEON SEONG HYUN",
@@ -2132,7 +2160,7 @@
         "turnovers": 0
       },
       {
-        "rank": 77,
+        "rank": 78,
         "playerNo": "291850",
         "kname": "이유진",
         "ename": "LEE YU JIN",
@@ -2160,7 +2188,7 @@
         "turnovers": 0.25
       },
       {
-        "rank": 78,
+        "rank": 79,
         "playerNo": "291859",
         "kname": "윤기찬",
         "ename": "YUN KI CHAN",
@@ -2188,7 +2216,7 @@
         "turnovers": 0
       },
       {
-        "rank": 79,
+        "rank": 80,
         "playerNo": "290787",
         "kname": "이승현",
         "ename": "LEE SEOUNG HYUN",
@@ -2216,7 +2244,7 @@
         "turnovers": 0
       },
       {
-        "rank": 79,
+        "rank": 80,
         "playerNo": "291351",
         "kname": "이윤기",
         "ename": "LEE YUN KI",
@@ -2244,7 +2272,7 @@
         "turnovers": 0
       },
       {
-        "rank": 81,
+        "rank": 82,
         "playerNo": "290996",
         "kname": "정인덕",
         "ename": "JUNG IN DUK",
@@ -2272,7 +2300,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291001",
         "kname": "강상재",
         "ename": "KANG SANG JAE",
@@ -2300,7 +2328,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291579",
         "kname": "게이지 프림",
         "ename": "Gaige Colburn Prim",
@@ -2328,7 +2356,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291949",
         "kname": "구민교",
         "ename": "KU MIN GYO",
@@ -2336,9 +2364,9 @@
         "teamName1": "안양 정관장",
         "teamName4": "정관장",
         "games": 2,
-        "wins": 0,
+        "wins": 1,
         "losses": 1,
-        "minutes": 2.375,
+        "minutes": 2.441666666666667,
         "points": 0,
         "fgMade": 0,
         "fgAtt": 0.5,
@@ -2356,7 +2384,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291087",
         "kname": "김국찬",
         "ename": "KIM GOOK CHAN",
@@ -2384,7 +2412,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291752",
         "kname": "김보배",
         "ename": "Kim Bo Bae",
@@ -2412,7 +2440,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291865",
         "kname": "김선우",
         "ename": "KIM SUN WOO",
@@ -2440,7 +2468,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291963",
         "kname": "김승우",
         "ename": "KIM SEUNG WOO",
@@ -2468,7 +2496,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291476",
         "kname": "김준환",
         "ename": "KIM JUN HWAN",
@@ -2496,7 +2524,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290997",
         "kname": "김진유",
         "ename": "KIM JIN YOO",
@@ -2524,7 +2552,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291291",
         "kname": "박정현",
         "ename": "PARK JEONG HYEON",
@@ -2552,7 +2580,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291226",
         "kname": "박준영",
         "ename": "PARK JUN YOUNG",
@@ -2580,7 +2608,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291352",
         "kname": "박지원",
         "ename": "PARK JI WON",
@@ -2608,7 +2636,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291333",
         "kname": "아이재아 힉스",
         "ename": "Isaiah Hicks",
@@ -2636,7 +2664,7 @@
         "turnovers": 1
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291784",
         "kname": "알빈 톨렌티노",
         "ename": "Arvin Tolentino",
@@ -2664,7 +2692,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291846",
         "kname": "에디 다니엘",
         "ename": "EDI DANIEL",
@@ -2692,7 +2720,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290450",
         "kname": "오세근",
         "ename": "OH SEKEUN",
@@ -2720,7 +2748,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291182",
         "kname": "우동현",
         "ename": "WOO DONGHYUN",
@@ -2748,7 +2776,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291853",
         "kname": "이규태",
         "ename": "LEE KYU TAE",
@@ -2776,23 +2804,23 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291748",
         "kname": "이근준",
         "ename": "Lee Geun Joon",
         "teamCode": "66",
         "teamName1": "고양 소노",
         "teamName4": "소노",
-        "games": 1,
+        "games": 2,
         "wins": 0,
-        "losses": 1,
-        "minutes": 3.7,
+        "losses": 2,
+        "minutes": 2.216666666666667,
         "points": 0,
         "fgMade": 0,
         "fgAtt": 0,
         "fgPct": 0,
         "threeMade": 0,
-        "threeAtt": 1,
+        "threeAtt": 0.5,
         "threePct": 0,
         "ftMade": 0,
         "ftAtt": 0,
@@ -2804,7 +2832,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291374",
         "kname": "이근휘",
         "ename": "LEE GEUN HWI",
@@ -2832,7 +2860,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290603",
         "kname": "이대헌",
         "ename": "LEE DAE HEON",
@@ -2860,7 +2888,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291962",
         "kname": "이동근",
         "ename": "LEE DONG GEUN",
@@ -2888,7 +2916,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291586",
         "kname": "이두원",
         "ename": "LEE DOO WON",
@@ -2916,7 +2944,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290381",
         "kname": "이정현",
         "ename": "LEE JUNG HYUN",
@@ -2944,7 +2972,7 @@
         "turnovers": 1
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291955",
         "kname": "이주영",
         "ename": "LEE JOO YEONG",
@@ -2972,7 +3000,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291934",
         "kname": "이채형",
         "ename": "LEE CHAE HYUNG",
@@ -3000,7 +3028,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290478",
         "kname": "장민국",
         "ename": "JANG M K",
@@ -3028,7 +3056,7 @@
         "turnovers": 0.2
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290740",
         "kname": "전준범",
         "ename": "JEON JUN BEOM",
@@ -3056,7 +3084,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291194",
         "kname": "전현우",
         "ename": "JEON HYUN WOO",
@@ -3084,7 +3112,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291750",
         "kname": "정성조",
         "ename": "Jung Ssung Zo",
@@ -3112,7 +3140,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290489",
         "kname": "정준원",
         "ename": "JUNG JOONWON",
@@ -3140,7 +3168,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290529",
         "kname": "정희재",
         "ename": "JEONG HEE JAE",
@@ -3168,7 +3196,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291887",
         "kname": "제리 아바디아노",
         "ename": "Gerry Austin Tabucan Abadiano",
@@ -3196,35 +3224,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
-        "playerNo": "290785",
-        "kname": "최승욱",
-        "ename": "CHOI SEUNG WOOK",
-        "teamCode": "66",
-        "teamName1": "고양 소노",
-        "teamName4": "소노",
-        "games": 3,
-        "wins": 1,
-        "losses": 1,
-        "minutes": 2.0611111111111113,
-        "points": 0,
-        "fgMade": 0,
-        "fgAtt": 0.3333333333333333,
-        "fgPct": 0,
-        "threeMade": 0,
-        "threeAtt": 0,
-        "threePct": 0,
-        "ftMade": 0,
-        "ftAtt": 0,
-        "ftPct": 0,
-        "rebounds": 0,
-        "assists": 0,
-        "steals": 0,
-        "blocks": 0,
-        "turnovers": 0
-      },
-      {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290784",
         "kname": "최원혁",
         "ename": "CHOI WONHYUK",
@@ -3252,7 +3252,7 @@
         "turnovers": 0
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291237",
         "kname": "크리스 맥컬러",
         "ename": "Christopher McCullough",
@@ -3280,7 +3280,7 @@
         "turnovers": 0.5
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "290284",
         "kname": "허일영",
         "ename": "HEO ILYOUNG",
@@ -3308,7 +3308,7 @@
         "turnovers": 1
       },
       {
-        "rank": 82,
+        "rank": 83,
         "playerNo": "291764",
         "kname": "황영찬",
         "ename": "Hwang Yeong Chan",

@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-12T07:02:14.027Z",
+  "fetchedAt": "2026-12-12T10:58:31.000Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1398,9 +1398,9 @@
       "homeShort": "정관장",
       "awayTeam": "고양 소노 스카이거너스",
       "awayShort": "소노",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 81,
+      "awayScore": 76,
+      "status": "final",
       "stadium": "안양 정관장 아레나"
     },
     {
@@ -1412,9 +1412,9 @@
       "homeShort": "삼성",
       "awayTeam": "원주 DB 프로미",
       "awayShort": "DB",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 73,
+      "awayScore": 92,
+      "status": "final",
       "stadium": "잠실학생체육관"
     },
     {
