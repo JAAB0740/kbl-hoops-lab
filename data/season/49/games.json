@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-13T09:04:07.083Z",
+  "fetchedAt": "2026-12-13T23:04:02.394Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1454,9 +1454,9 @@
       "homeShort": "KCC",
       "awayTeam": "대구 한국가스공사 페가수스",
       "awayShort": "가스공사",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 79,
+      "awayScore": 100,
+      "status": "final",
       "stadium": "부산사직체육관"
     },
     {
