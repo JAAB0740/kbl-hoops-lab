@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T05:03:06.158Z",
+  "fetchedAt": "2026-12-14T09:32:00.996Z",
   "source": "api-stats.kbl.or.kr/api/records/team/general/four-factors",
   "teams": {
     "regular": [
@@ -89,48 +89,6 @@
       },
       {
         "rank": 5,
-        "code": "50",
-        "name": "창원 LG",
-        "shortName": "LG",
-        "games": 20,
-        "wins": 10,
-        "losses": 10,
-        "own": {
-          "efgPct": 54.653760238272,
-          "ftaRt": 25.837676842889053,
-          "tovPct": 10.044025308538023,
-          "orebPct": 29.112081513828
-        },
-        "opp": {
-          "efgPct": 53.70090634441,
-          "ftaRt": 27.114803625377643,
-          "tovPct": 11.281859972562517,
-          "orebPct": 25.909752547307132
-        }
-      },
-      {
-        "rank": 6,
-        "code": "35",
-        "name": "서울 삼성",
-        "shortName": "삼성",
-        "games": 19,
-        "wins": 13,
-        "losses": 6,
-        "own": {
-          "efgPct": 53.28125,
-          "ftaRt": 22.5,
-          "tovPct": 13.524146749286908,
-          "orebPct": 28.90625
-        },
-        "opp": {
-          "efgPct": 50.754147812971,
-          "ftaRt": 23.227752639517345,
-          "tovPct": 11.703977682222709,
-          "orebPct": 30.9375
-        }
-      },
-      {
-        "rank": 7,
         "code": "70",
         "name": "안양 정관장",
         "shortName": "정관장",
@@ -151,7 +109,7 @@
         }
       },
       {
-        "rank": 8,
+        "rank": 6,
         "code": "64",
         "name": "대구 한국가스공사",
         "shortName": "가스공사",
@@ -172,7 +130,7 @@
         }
       },
       {
-        "rank": 9,
+        "rank": 7,
         "code": "10",
         "name": "울산 현대모비스",
         "shortName": "현대모비스",
@@ -193,7 +151,28 @@
         }
       },
       {
-        "rank": 10,
+        "rank": 8,
+        "code": "50",
+        "name": "창원 LG",
+        "shortName": "LG",
+        "games": 21,
+        "wins": 10,
+        "losses": 10,
+        "own": {
+          "efgPct": 54.653760238272,
+          "ftaRt": 25.837676842889053,
+          "tovPct": 10.044025308538023,
+          "orebPct": 29.112081513828
+        },
+        "opp": {
+          "efgPct": 53.70090634441,
+          "ftaRt": 27.114803625377643,
+          "tovPct": 11.281859972562517,
+          "orebPct": 25.909752547307132
+        }
+      },
+      {
+        "rank": 9,
         "code": "55",
         "name": "서울 SK",
         "shortName": "SK",
@@ -214,11 +193,32 @@
         }
       },
       {
+        "rank": 10,
+        "code": "35",
+        "name": "서울 삼성",
+        "shortName": "삼성",
+        "games": 20,
+        "wins": 13,
+        "losses": 6,
+        "own": {
+          "efgPct": 53.28125,
+          "ftaRt": 22.5,
+          "tovPct": 13.524146749286908,
+          "orebPct": 28.90625
+        },
+        "opp": {
+          "efgPct": 50.754147812971,
+          "ftaRt": 23.227752639517345,
+          "tovPct": 11.703977682222709,
+          "orebPct": 30.9375
+        }
+      },
+      {
         "rank": 1,
         "code": "00",
         "name": "평균",
         "shortName": "Average",
-        "games": 196,
+        "games": 198,
         "wins": 98,
         "losses": 98,
         "own": {

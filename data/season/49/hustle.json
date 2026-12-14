@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-14T05:03:03.257Z",
+  "fetchedAt": "2026-12-14T09:31:57.678Z",
   "source": "api-stats.kbl.or.kr/api/records/player/hustle",
   "players": {
     "regular": [
@@ -861,7 +861,7 @@
         "rank": 62,
         "playerNo": "291372",
         "kname": "한승희",
-        "ename": "HAN SEUNG HEE ",
+        "ename": "HAN SEUNG HEE",
         "teamCode": "70",
         "teamName1": "안양 정관장",
         "teamName4": "정관장",
