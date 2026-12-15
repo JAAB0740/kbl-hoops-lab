@@ -19,6 +19,7 @@ import { existsSync, readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getCurrentSeason, getSeasonDataDir } from "./kblSeason.mjs";
+import { GATE_FILES, publishReason } from "./publish-gate.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -175,6 +176,12 @@ function validateAll() {
   return { fatal, kept, reverted };
 }
 
+const readHead = (p) => {
+  const r = git(["show", `HEAD:${p}`], { ok: true });
+  return r.code === 0 ? JSON.parse(r.out) : null;
+};
+const readTree = (p) => (existsSync(join(ROOT, p)) ? JSON.parse(readFileSync(join(ROOT, p), "utf8")) : null);
+
 function newFinals() {
   const head = git(["show", `HEAD:${SEASON_DIR}/games.json`], { ok: true });
   const prevFinal = new Set(
@@ -312,6 +319,17 @@ async function main() {
       log("새 데이터 없음 — 커밋 생략");
       return finish({ status: "no-change", optionalFailed }, 0);
     }
+
+    const reason = publishReason(
+      GATE_FILES.map((f) => readHead(`${SEASON_DIR}/${f}`)),
+      GATE_FILES.map((f) => readTree(`${SEASON_DIR}/${f}`)),
+    );
+    if (!reason) {
+      log("경기 결과·일정 변화 없음 — 재배포를 아끼려고 게시 보류");
+      discard();
+      return finish({ status: "no-change", detail: "deferred", optionalFailed }, 0);
+    }
+    log(`게시 사유: ${reason}`);
 
     nf = newFinals();
     log(`변경 파일 ${files.length}개 · 신규 종료 경기 ${nf.length}건${nf.map((g) => ` [${g.gmkey} ${g.home} ${g.hs}-${g.as} ${g.away}${g.box ? "" : " (박스스코어 대기)"}]`).join("")}`);
