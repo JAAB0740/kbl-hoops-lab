@@ -11,15 +11,29 @@
 # Examples:
 #   powershell -ExecutionPolicy Bypass -File scripts\fetch-conditional.ps1 -Slot Holiday
 #   powershell -ExecutionPolicy Bypass -File scripts\fetch-conditional.ps1 -Slot Weekday
+#
+# -Publish (used by the scheduled tasks): run collect -> validate -> commit
+# data files only -> push -> verify the public site, via scripts\publish-data.mjs.
+# It only runs inside the dedicated publish clone (marker file .publish-clone,
+# created once at setup) because it resets that working tree to origin/main.
+# Never use -Publish in the development folder. Log: .publish-logs\publish.log
+# Without -Publish the old behavior is kept (plain `npm run fetch:all`, no git).
 
 param(
   [Parameter(Mandatory = $true)]
   [ValidateSet("Holiday", "Weekday")]
-  [string]$Slot
+  [string]$Slot,
+  [switch]$Publish
 )
 
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path "$PSScriptRoot\.."
+$siteUrl = "https://kbl-hoops-lab.vercel.app"
+
+if ($Publish -and -not (Test-Path (Join-Path $root ".publish-clone"))) {
+  Write-Error "-Publish refused: $root is not the dedicated publish clone (.publish-clone marker missing)."
+  exit 2
+}
 
 # 1. Load holiday list
 $holidaysPath = Join-Path $root "data\holidays.json"
@@ -50,6 +64,11 @@ if ($isHoliday -and $hjson.dates) {
 
 # 3. Log header
 $logPath = Join-Path $root "data\last-fetch.log"
+if ($Publish) {
+  $logDir = Join-Path $root ".publish-logs"
+  New-Item -ItemType Directory -Force -Path $logDir | Out-Null
+  $logPath = Join-Path $logDir "publish.log"
+}
 "" | Out-File $logPath -Append -Encoding UTF8
 "============================================================" | Out-File $logPath -Append -Encoding UTF8
 "  Conditional fetch @ $($today.ToString('yyyy-MM-dd HH:mm:ss')) ($dow) - Slot: $Slot" | Out-File $logPath -Append -Encoding UTF8
@@ -84,14 +103,35 @@ if (-not $shouldRun) {
 }
 
 # 5. Run fetch
-"  Run: npm run fetch:all" | Out-File $logPath -Append -Encoding UTF8
-Write-Host "Running fetch-all..."
-Push-Location $root
-try {
-  & cmd /c "npm run fetch:all >> `"$logPath`" 2>&1"
-  $exit = $LASTEXITCODE
-} finally {
-  Pop-Location
+if ($Publish) {
+  "  Run: node scripts\publish-data.mjs --reset-to-remote --verify-site $siteUrl" | Out-File $logPath -Append -Encoding UTF8
+  Write-Host "Running publish pipeline..."
+  $resultPath = Join-Path $root ".publish-logs\last-result.json"
+  Remove-Item $resultPath -ErrorAction SilentlyContinue
+  Push-Location $root
+  try {
+    # Sync first so the pipeline code itself is the latest remote version.
+    & cmd /c "git fetch --depth 1 origin main >> `"$logPath`" 2>&1 && git reset --hard FETCH_HEAD >> `"$logPath`" 2>&1"
+    if ($LASTEXITCODE -ne 0) {
+      "  Sync failed - nothing published" | Out-File $logPath -Append -Encoding UTF8
+      $exit = 1
+    } else {
+      & cmd /c "node scripts\publish-data.mjs --reset-to-remote --verify-site $siteUrl --result-file `"$resultPath`" >> `"$logPath`" 2>&1"
+      $exit = $LASTEXITCODE
+    }
+  } finally {
+    Pop-Location
+  }
+} else {
+  "  Run: npm run fetch:all" | Out-File $logPath -Append -Encoding UTF8
+  Write-Host "Running fetch-all..."
+  Push-Location $root
+  try {
+    & cmd /c "npm run fetch:all >> `"$logPath`" 2>&1"
+    $exit = $LASTEXITCODE
+  } finally {
+    Pop-Location
+  }
 }
 
 "  Done @ $((Get-Date).ToString('yyyy-MM-dd HH:mm:ss')) (exit=$exit)" | Out-File $logPath -Append -Encoding UTF8

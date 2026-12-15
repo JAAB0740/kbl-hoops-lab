@@ -30,6 +30,10 @@ on:
   # GitHub 웹에서 수동 실행도 가능
   workflow_dispatch:
 
+concurrency:
+  group: kbl-data-publish
+  cancel-in-progress: false
+
 jobs:
   fetch:
     runs-on: ubuntu-latest
@@ -50,27 +54,16 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Fetch all KBL data
-        env:
-          # KBL API 가 일부 SSL 체인 이슈가 있어 로컬과 동일하게 무시
-          NODE_TLS_REJECT_UNAUTHORIZED: '0'
-        run: npm run fetch:all
-        continue-on-error: true
-
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      - name: Commit & push if data changed
-        run: |
-          # 파싱된 JSON 만 커밋 (data/raw/ 는 .gitignore 처리됨)
-          # fetch 스크립트는 data/season/<current>/*.json 으로 저장 — 현재 시즌만 매일 갱신.
-          git add -A data/season/
-          if git diff --staged --quiet; then
-            echo "✅ No data changes — skip commit"
-          else
-            git commit -m "chore(data): auto-update $(date -u -d '+9 hours' +'%Y-%m-%d %H:%M KST')"
-            git push
-            echo "✅ Pushed updated data — Vercel will redeploy"
-          fi
+      # 수집 → 검증 → data/season 만 커밋 → 푸시(거부 시 최신 원격 위에서 재수집).
+      # 필수 수집(일정·박스스코어) 실패, 검증 실패, 푸시 실패는 모두 이 단계를 실패(빨강)로 만든다.
+      # 선택 수집 실패는 기존 파일을 유지하고 로그에만 남긴다. continue-on-error 를 쓰지 말 것.
+      - name: Collect, validate, commit & push data
+        env:
+          # KBL API 가 일부 SSL 체인 이슈가 있어 로컬과 동일하게 무시
+          NODE_TLS_REJECT_UNAUTHORIZED: '0'
+        run: node scripts/publish-data.mjs --reset-to-remote
