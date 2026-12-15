@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T10:23:31.254Z",
+  "fetchedAt": "2026-12-15T10:54:12.210Z",
   "source": "api-stats.kbl.or.kr/api/records/player/hustle",
   "players": {
     "regular": [
@@ -12,7 +12,7 @@
         "teamName1": "수원 KT",
         "teamName4": "KT",
         "games": 20,
-        "minutes": 33.755,
+        "minutes": 34.255,
         "screenAssists": 0.2,
         "screenAssistsPts": 1.65,
         "deflections": 0.9
@@ -131,6 +131,20 @@
       },
       {
         "rank": 10,
+        "playerNo": "291248",
+        "kname": "자밀 워니",
+        "ename": "Jameel Warney",
+        "teamCode": "55",
+        "teamName1": "서울 SK",
+        "teamName4": "SK",
+        "games": 19,
+        "minutes": 33.57543859649123,
+        "screenAssists": 0.7894736842105263,
+        "screenAssistsPts": 0,
+        "deflections": 0.6842105263157895
+      },
+      {
+        "rank": 11,
         "playerNo": "291884",
         "kname": "루이스 킹",
         "ename": "Louis Dajon King",
@@ -142,20 +156,6 @@
         "screenAssists": 0.23809523809523808,
         "screenAssistsPts": 0.8571428571428571,
         "deflections": 0.6666666666666666
-      },
-      {
-        "rank": 11,
-        "playerNo": "291248",
-        "kname": "자밀 워니",
-        "ename": "Jameel Warney",
-        "teamCode": "55",
-        "teamName1": "서울 SK",
-        "teamName4": "SK",
-        "games": 19,
-        "minutes": 33.04912280701755,
-        "screenAssists": 0.7894736842105263,
-        "screenAssistsPts": 0,
-        "deflections": 0.631578947368421
       },
       {
         "rank": 12,
@@ -334,10 +334,10 @@
         "teamName1": "서울 SK",
         "teamName4": "SK",
         "games": 16,
-        "minutes": 32.65833333333333,
+        "minutes": 32.985416666666666,
         "screenAssists": 0,
-        "screenAssistsPts": 1.0625,
-        "deflections": 1.5625
+        "screenAssistsPts": 1.25,
+        "deflections": 1.625
       },
       {
         "rank": 25,
@@ -348,8 +348,8 @@
         "teamName1": "서울 SK",
         "teamName4": "SK",
         "games": 19,
-        "minutes": 24.009649122807016,
-        "screenAssists": 0.2631578947368421,
+        "minutes": 24.5359649122807,
+        "screenAssists": 0.3157894736842105,
         "screenAssistsPts": 0,
         "deflections": 0.5789473684210527
       },
@@ -425,6 +425,20 @@
       },
       {
         "rank": 31,
+        "playerNo": "291885",
+        "kname": "트레이 포터",
+        "ename": "Trey Samuel Porter",
+        "teamCode": "06",
+        "teamName1": "수원 KT",
+        "teamName4": "KT",
+        "games": 20,
+        "minutes": 23.083333333333332,
+        "screenAssists": 1.2,
+        "screenAssistsPts": 0.1,
+        "deflections": 0.25
+      },
+      {
+        "rank": 32,
         "playerNo": "291091",
         "kname": "양홍석",
         "ename": "YANG HONG SEOK",
@@ -438,7 +452,7 @@
         "deflections": 0.5714285714285714
       },
       {
-        "rank": 32,
+        "rank": 33,
         "playerNo": "291888",
         "kname": "데이본 리드",
         "ename": "Davon Reed",
@@ -452,7 +466,7 @@
         "deflections": 0.5882352941176471
       },
       {
-        "rank": 33,
+        "rank": 34,
         "playerNo": "291640",
         "kname": "유기상",
         "ename": "YU KI SANG",
@@ -466,20 +480,6 @@
         "deflections": 0.5714285714285714
       },
       {
-        "rank": 34,
-        "playerNo": "291885",
-        "kname": "트레이 포터",
-        "ename": "Trey Samuel Porter",
-        "teamCode": "06",
-        "teamName1": "수원 KT",
-        "teamName4": "KT",
-        "games": 20,
-        "minutes": 22.583333333333332,
-        "screenAssists": 1.2,
-        "screenAssistsPts": 0.1,
-        "deflections": 0.25
-      },
-      {
         "rank": 35,
         "playerNo": "291692",
         "kname": "미구엘 옥존",
@@ -488,7 +488,7 @@
         "teamName1": "수원 KT",
         "teamName4": "KT",
         "games": 15,
-        "minutes": 24.407777777777778,
+        "minutes": 24.42888888888889,
         "screenAssists": 0,
         "screenAssistsPts": 3.2,
         "deflections": 0.26666666666666666
@@ -642,13 +642,27 @@
         "teamName1": "서울 SK",
         "teamName4": "SK",
         "games": 15,
-        "minutes": 23.72888888888889,
+        "minutes": 24.046666666666667,
         "screenAssists": 0,
         "screenAssistsPts": 0.7333333333333333,
         "deflections": 1.2
       },
       {
         "rank": 47,
+        "playerNo": "291667",
+        "kname": "문정현",
+        "ename": "MOON JEONG HYEON",
+        "teamCode": "06",
+        "teamName1": "수원 KT",
+        "teamName4": "KT",
+        "games": 20,
+        "minutes": 28.314166666666665,
+        "screenAssists": 0.3,
+        "screenAssistsPts": 0.5,
+        "deflections": 0.85
+      },
+      {
+        "rank": 48,
         "playerNo": "290440",
         "kname": "이관희",
         "ename": "LEE GWAN HEE",
@@ -662,7 +676,7 @@
         "deflections": 0.2
       },
       {
-        "rank": 48,
+        "rank": 49,
         "playerNo": "291846",
         "kname": "에디 다니엘",
         "ename": "EDI DANIEL",
@@ -676,7 +690,7 @@
         "deflections": 0.6
       },
       {
-        "rank": 49,
+        "rank": 50,
         "playerNo": "291512",
         "kname": "저스틴 구탕",
         "ename": "Justin Gutang",
@@ -688,20 +702,6 @@
         "screenAssists": 0.15,
         "screenAssistsPts": 1.05,
         "deflections": 0.5
-      },
-      {
-        "rank": 50,
-        "playerNo": "291667",
-        "kname": "문정현",
-        "ename": "MOON JEONG HYEON",
-        "teamCode": "06",
-        "teamName1": "수원 KT",
-        "teamName4": "KT",
-        "games": 20,
-        "minutes": 27.988333333333333,
-        "screenAssists": 0.3,
-        "screenAssistsPts": 0.5,
-        "deflections": 0.85
       },
       {
         "rank": 51,
@@ -740,7 +740,7 @@
         "teamName1": "서울 SK",
         "teamName4": "SK",
         "games": 19,
-        "minutes": 28.564912280701755,
+        "minutes": 28.980701754385965,
         "screenAssists": 0,
         "screenAssistsPts": 1.368421052631579,
         "deflections": 0.5789473684210527
@@ -803,6 +803,20 @@
       },
       {
         "rank": 58,
+        "playerNo": "291784",
+        "kname": "알빈 톨렌티노",
+        "ename": "Arvin Tolentino",
+        "teamCode": "55",
+        "teamName1": "서울 SK",
+        "teamName4": "SK",
+        "games": 6,
+        "minutes": 10.927777777777777,
+        "screenAssists": 0,
+        "screenAssistsPts": 0.5,
+        "deflections": 0.6666666666666666
+      },
+      {
+        "rank": 59,
         "playerNo": "291842",
         "kname": "강성욱",
         "ename": "KANG SUNG WOOK",
@@ -810,13 +824,13 @@
         "teamName1": "수원 KT",
         "teamName4": "KT",
         "games": 20,
-        "minutes": 23.040833333333335,
+        "minutes": 23.374166666666667,
         "screenAssists": 0,
         "screenAssistsPts": 1.4,
         "deflections": 0.75
       },
       {
-        "rank": 59,
+        "rank": 60,
         "playerNo": "291189",
         "kname": "서명진",
         "ename": "SEO MYEONG JIN",
@@ -828,20 +842,6 @@
         "screenAssists": 0.05,
         "screenAssistsPts": 0.45,
         "deflections": 0.45
-      },
-      {
-        "rank": 60,
-        "playerNo": "291784",
-        "kname": "알빈 톨렌티노",
-        "ename": "Arvin Tolentino",
-        "teamCode": "55",
-        "teamName1": "서울 SK",
-        "teamName4": "SK",
-        "games": 6,
-        "minutes": 10.133333333333333,
-        "screenAssists": 0,
-        "screenAssistsPts": 0.5,
-        "deflections": 0.6666666666666666
       },
       {
         "rank": 61,
@@ -866,7 +866,7 @@
         "teamName1": "서울 SK",
         "teamName4": "SK",
         "games": 3,
-        "minutes": 18.42222222222222,
+        "minutes": 20.866666666666667,
         "screenAssists": 0,
         "screenAssistsPts": 1.3333333333333333,
         "deflections": 0.6666666666666666
@@ -908,7 +908,7 @@
         "teamName1": "수원 KT",
         "teamName4": "KT",
         "games": 19,
-        "minutes": 17.408771929824564,
+        "minutes": 17.490350877192984,
         "screenAssists": 0.05263157894736842,
         "screenAssistsPts": 0.631578947368421,
         "deflections": 0.05263157894736842
@@ -922,7 +922,7 @@
         "teamName1": "수원 KT",
         "teamName4": "KT",
         "games": 2,
-        "minutes": 14.966666666666667,
+        "minutes": 16.633333333333333,
         "screenAssists": 0,
         "screenAssistsPts": 0,
         "deflections": 0
@@ -1307,20 +1307,6 @@
       },
       {
         "rank": 94,
-        "playerNo": "290454",
-        "kname": "정창영",
-        "ename": "JUNG CHANG YOUNG",
-        "teamCode": "06",
-        "teamName1": "수원 KT",
-        "teamName4": "KT",
-        "games": 19,
-        "minutes": 12.78859649122807,
-        "screenAssists": 0,
-        "screenAssistsPts": 0.05263157894736842,
-        "deflections": 0.15789473684210525
-      },
-      {
-        "rank": 95,
         "playerNo": "291956",
         "kname": "송정우",
         "ename": "SONG JEONG WOO",
@@ -1334,7 +1320,7 @@
         "deflections": 0
       },
       {
-        "rank": 95,
+        "rank": 94,
         "playerNo": "291941",
         "kname": "장지민",
         "ename": "JANG JI MIN",
@@ -1346,6 +1332,20 @@
         "screenAssists": 0,
         "screenAssistsPts": 0,
         "deflections": 0.5
+      },
+      {
+        "rank": 96,
+        "playerNo": "290454",
+        "kname": "정창영",
+        "ename": "JUNG CHANG YOUNG",
+        "teamCode": "06",
+        "teamName1": "수원 KT",
+        "teamName4": "KT",
+        "games": 20,
+        "minutes": 12.410833333333333,
+        "screenAssists": 0,
+        "screenAssistsPts": 0.05,
+        "deflections": 0.2
       },
       {
         "rank": 97,
@@ -1573,6 +1573,20 @@
       },
       {
         "rank": 111,
+        "playerNo": "291962",
+        "kname": "이동근",
+        "ename": "LEE DONG GEUN",
+        "teamCode": "06",
+        "teamName1": "수원 KT",
+        "teamName4": "KT",
+        "games": 4,
+        "minutes": 8.633333333333333,
+        "screenAssists": 0,
+        "screenAssistsPts": 0,
+        "deflections": 0
+      },
+      {
+        "rank": 111,
         "playerNo": "291869",
         "kname": "프레디",
         "ename": "MBUYI FREDDY MUTEBA",
@@ -1600,20 +1614,6 @@
         "deflections": 0
       },
       {
-        "rank": 115,
-        "playerNo": "290583",
-        "kname": "한희원",
-        "ename": "HAN HEE WON",
-        "teamCode": "06",
-        "teamName1": "수원 KT",
-        "teamName4": "KT",
-        "games": 19,
-        "minutes": 9.252631578947367,
-        "screenAssists": 0,
-        "screenAssistsPts": 0,
-        "deflections": 0.05263157894736842
-      },
-      {
         "rank": 116,
         "playerNo": "291182",
         "kname": "우동현",
@@ -1629,6 +1629,20 @@
       },
       {
         "rank": 117,
+        "playerNo": "290583",
+        "kname": "한희원",
+        "ename": "HAN HEE WON",
+        "teamCode": "06",
+        "teamName1": "수원 KT",
+        "teamName4": "KT",
+        "games": 20,
+        "minutes": 8.948333333333332,
+        "screenAssists": 0,
+        "screenAssistsPts": 0,
+        "deflections": 0.05
+      },
+      {
+        "rank": 118,
         "playerNo": "291648",
         "kname": "표승빈",
         "ename": "PYO SEONG BIN",
@@ -1642,7 +1656,7 @@
         "deflections": 0.08333333333333333
       },
       {
-        "rank": 118,
+        "rank": 119,
         "playerNo": "290985",
         "kname": "최성모",
         "ename": "CHOI SEONG MO",
@@ -1656,7 +1670,7 @@
         "deflections": 0.1
       },
       {
-        "rank": 119,
+        "rank": 120,
         "playerNo": "291594",
         "kname": "김태완",
         "ename": "KIM TAE WAN",
@@ -1670,7 +1684,7 @@
         "deflections": 0.0625
       },
       {
-        "rank": 120,
+        "rank": 121,
         "playerNo": "291946",
         "kname": "손유찬",
         "ename": "SON YU CHAN",
@@ -1684,7 +1698,7 @@
         "deflections": 0
       },
       {
-        "rank": 120,
+        "rank": 121,
         "playerNo": "290381",
         "kname": "이정현",
         "ename": "LEE JUNG HYUN",
@@ -1698,7 +1712,7 @@
         "deflections": 0
       },
       {
-        "rank": 122,
+        "rank": 123,
         "playerNo": "291291",
         "kname": "박정현",
         "ename": "PARK JEONG HYEON",
@@ -1712,7 +1726,7 @@
         "deflections": 0.17647058823529413
       },
       {
-        "rank": 123,
+        "rank": 124,
         "playerNo": "290784",
         "kname": "최원혁",
         "ename": "CHOI WONHYUK",
@@ -1726,7 +1740,7 @@
         "deflections": 0.3076923076923077
       },
       {
-        "rank": 124,
+        "rank": 125,
         "playerNo": "291641",
         "kname": "박종하",
         "ename": "PARK JONG HA",
@@ -1740,7 +1754,7 @@
         "deflections": 0
       },
       {
-        "rank": 125,
+        "rank": 126,
         "playerNo": "290478",
         "kname": "장민국",
         "ename": "JANG M K",
@@ -1754,7 +1768,7 @@
         "deflections": 0.1111111111111111
       },
       {
-        "rank": 126,
+        "rank": 127,
         "playerNo": "291847",
         "kname": "최강민",
         "ename": "CHOI KANG MIN",
@@ -1768,7 +1782,7 @@
         "deflections": 0.2222222222222222
       },
       {
-        "rank": 126,
+        "rank": 127,
         "playerNo": "291070",
         "kname": "최성원",
         "ename": "CHOI SEONG WON",
@@ -1782,7 +1796,7 @@
         "deflections": 0.16666666666666666
       },
       {
-        "rank": 126,
+        "rank": 127,
         "playerNo": "290501",
         "kname": "최현민",
         "ename": "CHOI HYUN MIN",
@@ -1796,7 +1810,7 @@
         "deflections": 0.2222222222222222
       },
       {
-        "rank": 126,
+        "rank": 127,
         "playerNo": "290648",
         "kname": "한상혁",
         "ename": "HAN SANG HYEOK",
@@ -1810,7 +1824,7 @@
         "deflections": 0
       },
       {
-        "rank": 130,
+        "rank": 131,
         "playerNo": "291771",
         "kname": "최형찬",
         "ename": "Choi Hyung Chan",
@@ -1824,7 +1838,7 @@
         "deflections": 0.16666666666666666
       },
       {
-        "rank": 131,
+        "rank": 132,
         "playerNo": "291287",
         "kname": "김훈",
         "ename": "KIM HOON",
@@ -1836,20 +1850,6 @@
         "screenAssists": 0.0625,
         "screenAssistsPts": 0,
         "deflections": 0.0625
-      },
-      {
-        "rank": 131,
-        "playerNo": "291962",
-        "kname": "이동근",
-        "ename": "LEE DONG GEUN",
-        "teamCode": "06",
-        "teamName1": "수원 KT",
-        "teamName4": "KT",
-        "games": 4,
-        "minutes": 7.829166666666667,
-        "screenAssists": 0,
-        "screenAssistsPts": 0,
-        "deflections": 0
       },
       {
         "rank": 133,
