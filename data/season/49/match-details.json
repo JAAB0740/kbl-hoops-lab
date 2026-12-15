@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-15T11:26:22.589Z",
+  "fetchedAt": "2026-12-15T13:11:04.439Z",
   "source": "https://api.kbl.or.kr/match/{gmkey}",
-  "total": 389,
+  "total": 390,
   "byGmkey": {
     "S47G01N1": {
       "home": [
@@ -7463,6 +7463,25 @@
       "crowds": 2777,
       "gameStart": "1900",
       "gameEnd": "2059"
+    },
+    "S49G01N100": {
+      "home": [
+        26,
+        15,
+        13,
+        21
+      ],
+      "away": [
+        22,
+        28,
+        23,
+        19
+      ],
+      "homeEq": [],
+      "awayEq": [],
+      "crowds": 3101,
+      "gameStart": "1900",
+      "gameEnd": "2046"
     }
   }
 }

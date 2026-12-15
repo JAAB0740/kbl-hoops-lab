@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-15T11:22:41.671Z",
+  "fetchedAt": "2026-12-15T13:08:54.564Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1482,9 +1482,9 @@
       "homeShort": "SK",
       "awayTeam": "수원 KT 소닉붐",
       "awayShort": "KT",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 75,
+      "awayScore": 92,
+      "status": "final",
       "stadium": "잠실학생체육관"
     },
     {
@@ -1496,9 +1496,9 @@
       "homeShort": "고양소노",
       "awayTeam": "TSG 고스트호크스",
       "awayShort": "TSG 고스트호크스",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 82,
+      "awayScore": 73,
+      "status": "final",
       "stadium": "고양소노아레나"
     },
     {
