@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-17T18:00:08.055Z",
+  "fetchedAt": "2026-12-18T12:30:07.028Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1538,9 +1538,9 @@
       "homeShort": "삼성",
       "awayTeam": "고양 소노 스카이거너스",
       "awayShort": "소노",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 71,
+      "awayScore": 79,
+      "status": "final",
       "stadium": "잠실학생체육관"
     },
     {
