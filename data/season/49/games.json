@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-20T13:43:43.606Z",
+  "fetchedAt": "2026-12-21T21:14:14.156Z",
   "sourceFile": "https://api.kbl.or.kr/match/list?seasonCode=49&fromDate=20261001&toDate=20270630",
   "totalGames": 282,
   "games": [
@@ -1636,9 +1636,9 @@
       "homeShort": "KCC",
       "awayTeam": "창원 LG 세이커스",
       "awayShort": "LG",
-      "homeScore": null,
-      "awayScore": null,
-      "status": "scheduled",
+      "homeScore": 86,
+      "awayScore": 90,
+      "status": "final",
       "stadium": "부산사직체육관"
     },
     {
