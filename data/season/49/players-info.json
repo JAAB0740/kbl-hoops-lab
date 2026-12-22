@@ -1,5 +1,5 @@
 {
-  "fetchedAt": "2026-12-21T21:18:26.374Z",
+  "fetchedAt": "2026-12-22T19:37:13.885Z",
   "seasonCode": "49",
   "totalRegistered": 253,
   "countByFlag": {
@@ -5220,11 +5220,7 @@
         "graduate": null
       },
       "gradYear": null,
-      "draft": {
-        "year": 2025,
-        "round": null,
-        "rank": 2
-      },
+      "draft": null,
       "photoUrl": null,
       "inSeason": 47
     },
@@ -5984,9 +5980,9 @@
       "pcode": "291889",
       "kname": "올루페미 올루조비",
       "ename": "Olufemi Olujobi",
-      "teamCode": "66",
-      "pos": "C",
-      "backNum": "5",
+      "teamCode": "50",
+      "pos": "FD",
+      "backNum": "8",
       "flag": "외국선수",
       "country": "미국",
       "birthday": "1996-03-05",
