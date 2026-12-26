@@ -248,6 +248,8 @@ async function verifyPublic(sha, list) {
     const pending = [];
     for (const g of targets) {
       const err = await checkPage(g);
+      // 402 = Vercel 계정 정지(사용량 초과). 기다려도 안 풀리고, 데이터 푸시는 끝났으므로 실패가 아니다.
+      if (err === "HTTP 402") return { status: "site-paused" };
       if (err) {
         pending.push(g);
         last[g.gmkey] = err;
@@ -360,7 +362,7 @@ async function main() {
 
   const pub = await verifyPublic(sha, nf);
   log(`공개 반영 확인: ${pub.status}${pub.checked ? ` (${pub.checked.join(", ")}, ${pub.waitedSec}s)` : ""}`);
-  const ok = pub.status === "verified" || pub.status === "skipped" || pub.status === "no-new-finals";
+  const ok = pub.status === "verified" || pub.status === "skipped" || pub.status === "no-new-finals" || pub.status === "site-paused";
   return finish({ status: ok ? "published" : "published-unverified", sha, files: files.length, newFinals: nf, optionalFailed, public: pub }, ok ? 0 : 1);
 }
 
