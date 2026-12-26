@@ -20,6 +20,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { getCurrentSeason, getSeasonDataDir } from "./kblSeason.mjs";
 import { GATE_FILES, publishReason } from "./publish-gate.mjs";
+import { REQUIRED_FILES, checkData, gkey } from "./validate-data.mjs";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2);
@@ -37,10 +38,7 @@ const RESET_ALLOWED = IN_ACTIONS || existsSync(join(ROOT, ".publish-clone"));
 const SEASON_DIR = getSeasonDataDir();
 const SEASON_CODE = getCurrentSeason().code;
 
-// 결과 화면에 직접 쓰이는 파일. 하나라도 검증 실패면 전체 중단. 그 외 파일은 실패 시 그 파일만 되돌림.
 const REQUIRED_STEPS = new Set(["fetch:kbl-schedule", "fetch:kbl-boxscores"]);
-const REQUIRED_FILES = new Set(["games.json", "boxscores.json"]);
-const STRICT_COLLECTIONS = new Set(["games", "byGmkey", "byPcode"]);
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const kstNow = () => new Date(Date.now() + 9 * 3600e3).toISOString();
@@ -103,10 +101,6 @@ function runStep(s) {
   return ok;
 }
 
-const isColl = (v) => v !== null && typeof v === "object";
-const size = (v) => (Array.isArray(v) ? v.length : Object.keys(v).length);
-const gkey = (g) => g.gmkey ?? `${g.date}|${g.time}|${g.homeShort}|${g.awayShort}`;
-
 function changedJson() {
   const tracked = git(["diff", "--name-only", "HEAD", "--", SEASON_DIR]).out.split("\n");
   const fresh = git(["ls-files", "-o", "--exclude-standard", "--", SEASON_DIR]).out.split("\n");
@@ -114,46 +108,8 @@ function changedJson() {
 }
 
 function validateFile(f) {
-  let cur;
-  try {
-    cur = JSON.parse(readFileSync(join(ROOT, f), "utf8"));
-  } catch (e) {
-    return [`JSON 파싱 실패: ${e.message}`];
-  }
   const head = git(["show", `HEAD:${f}`], { ok: true });
-  if (head.code !== 0) return [];
-  let prev;
-  try {
-    prev = JSON.parse(head.out);
-  } catch {
-    return [];
-  }
-  const issues = [];
-  if (prev.fetchedAt && cur.fetchedAt && cur.fetchedAt < prev.fetchedAt) {
-    issues.push(`fetchedAt 역행 ${prev.fetchedAt} → ${cur.fetchedAt}`);
-  }
-  for (const [k, pv] of Object.entries(prev)) {
-    if (!isColl(pv)) continue;
-    const cv = cur[k];
-    if (!isColl(cv)) {
-      issues.push(`${k}: 컬렉션 소실`);
-      continue;
-    }
-    const a = size(pv);
-    const b = size(cv);
-    if (b < (STRICT_COLLECTIONS.has(k) ? a : Math.floor(a * 0.9))) issues.push(`${k}: ${a} → ${b} 감소`);
-  }
-  if (f.endsWith("/games.json")) {
-    const now = new Map((cur.games ?? []).map((g) => [gkey(g), g]));
-    for (const g of prev.games ?? []) {
-      if (g.status !== "final") continue;
-      const n = now.get(gkey(g));
-      if (!n || n.status !== "final" || n.homeScore !== g.homeScore || n.awayScore !== g.awayScore) {
-        issues.push(`기존 종료 경기 훼손: ${gkey(g)} ${g.homeScore}-${g.awayScore} → ${n ? `${n.status} ${n.homeScore}-${n.awayScore}` : "없음"}`);
-      }
-    }
-  }
-  return issues;
+  return checkData(f.split("/").pop(), head.code === 0 ? head.out : null, readFileSync(join(ROOT, f), "utf8"));
 }
 
 function validateAll() {

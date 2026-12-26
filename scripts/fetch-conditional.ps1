@@ -129,6 +129,14 @@ if ($Publish) {
   try {
     & cmd /c "npm run fetch:all >> `"$logPath`" 2>&1"
     $exit = $LASTEXITCODE
+    # Promote validated data to the dev snapshot only after a clean fetch.
+    $snapshot = "E:\kbl-hoops-lab\.local-data\season"
+    if ($exit -eq 0 -and (Test-Path $snapshot)) {
+      & cmd /c "node scripts\snapshot-data.mjs `"$snapshot`" >> `"$logPath`" 2>&1"
+      $exit = $LASTEXITCODE
+    } elseif ($exit -ne 0) {
+      "  Snapshot kept (fetch failed)" | Out-File $logPath -Append -Encoding UTF8
+    }
   } finally {
     Pop-Location
   }
